@@ -1,0 +1,601 @@
+.page {
+    min-height: 100vh;
+    background: #f3f7fc;
+    padding: 32px;
+    color: #183153;
+}
+
+.chatWrapper {
+    max-width: 1250px;
+    height: 750px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 340px 1fr;
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 12px 45px rgba(36, 83, 135, 0.09);
+}
+
+/* SIDEBAR */
+
+.sidebar {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-right: 1px solid #e8eef5;
+    min-width: 0;
+}
+
+.sidebarHeader {
+    padding: 28px 24px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+
+.brand {
+    color: #1688e8;
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.sidebarHeader h1 {
+    font-size: 25px;
+    margin: 8px 0;
+    color: #17365d;
+}
+
+.sidebarHeader p {
+    color: #8292a8;
+    font-size: 13px;
+    margin: 0;
+}
+
+.brandIcon {
+    width: 42px;
+    height: 42px;
+    border-radius: 14px;
+    background: #eaf5ff;
+    color: #1688e8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.searchDoctor {
+    margin: 0 20px 20px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #f5f8fc;
+    border: 1px solid #e8eef5;
+    border-radius: 12px;
+}
+
+.searchDoctor span {
+    color: #8ba0b7;
+    font-size: 20px;
+}
+
+.searchDoctor input {
+    width: 100%;
+    outline: none;
+    border: none;
+    background: transparent;
+    color: #183153;
+    font-size: 13px;
+}
+
+.doctorListTitle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 24px 12px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #667c96;
+}
+
+.doctorCount {
+    background: #eaf5ff;
+    color: #1688e8;
+    padding: 4px 9px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.doctorList {
+    flex: 1;
+    overflow-y: auto;
+    padding: 0 12px;
+}
+
+.doctorItem {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 12px;
+    margin-bottom: 5px;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 15px;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.doctorItem:hover {
+    background: #f5f9ff;
+}
+
+.doctorItemActive {
+    background: #edf6ff;
+    border-color: #d6eaff;
+}
+
+.doctorAvatarWrapper,
+.headerAvatarWrapper {
+    position: relative;
+    flex-shrink: 0;
+}
+
+.doctorAvatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 15px;
+    object-fit: cover;
+    background: #eaf2fa;
+}
+
+.onlineDot {
+    position: absolute;
+    width: 11px;
+    height: 11px;
+    right: 0;
+    bottom: 2px;
+    border-radius: 50%;
+    background: #32c789;
+    border: 2px solid white;
+}
+
+.doctorItemInfo {
+    min-width: 0;
+    flex: 1;
+}
+
+.doctorItemInfo h3 {
+    font-size: 13px;
+    margin: 0 0 5px;
+    color: #244365;
+}
+
+.doctorItemInfo p {
+    font-size: 12px;
+    color: #71849b;
+    margin: 0 0 4px;
+}
+
+.doctorItemInfo span {
+    font-size: 10px;
+    color: #35a779;
+}
+
+.selectedArrow {
+    color: #1688e8;
+    font-size: 25px;
+}
+
+.sidebarBottom {
+    margin: 15px;
+    padding: 16px;
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    background: #f1f8ff;
+    border-radius: 15px;
+}
+
+.helpIcon {
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #dceeff;
+    color: #1688e8;
+    font-size: 22px;
+}
+
+.sidebarBottom strong {
+    font-size: 12px;
+    color: #285078;
+}
+
+.sidebarBottom p {
+    font-size: 11px;
+    color: #8297ad;
+    margin: 5px 0 0;
+}
+
+/* CHAT AREA */
+
+.chatMain {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    background: #f8fbff;
+}
+
+.chatHeader {
+    background: white;
+    padding: 20px 28px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 1px solid #eaf0f6;
+}
+
+.chatDoctorInfo {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.headerAvatar {
+    width: 58px;
+    height: 58px;
+    border-radius: 18px;
+    object-fit: cover;
+}
+
+.chatDoctorInfo h2 {
+    font-size: 16px;
+    color: #234264;
+    margin: 0 0 5px;
+}
+
+.chatDoctorInfo p {
+    font-size: 12px;
+    color: #8193a8;
+    margin: 0 0 6px;
+}
+
+.status {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 11px;
+    color: #35a779;
+}
+
+.status span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #35c68a;
+}
+
+.headerActions {
+    display: flex;
+    gap: 8px;
+}
+
+.headerActions button {
+    width: 38px;
+    height: 38px;
+    border: 1px solid #e8eef5;
+    background: white;
+    border-radius: 11px;
+    color: #7790aa;
+    cursor: pointer;
+    font-size: 18px;
+}
+
+/* CONSULTATION INFO */
+
+.consultationInfo {
+    margin: 20px 24px 5px;
+    padding: 16px 18px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: white;
+    border: 1px solid #eaf0f7;
+    border-radius: 16px;
+}
+
+.consultationIcon {
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eaf5ff;
+    font-size: 21px;
+}
+
+.consultationDetails {
+    flex: 1;
+    min-width: 0;
+}
+
+.consultationDetails strong {
+    display: block;
+    color: #315578;
+    font-size: 12px;
+}
+
+.consultationDetails p {
+    color: #8799ad;
+    font-size: 11px;
+    margin: 6px 0 0;
+}
+
+.consultationPrice {
+    text-align: right;
+}
+
+.consultationPrice span {
+    display: block;
+    color: #91a2b5;
+    font-size: 10px;
+    margin-bottom: 5px;
+}
+
+.consultationPrice strong {
+    color: #1688e8;
+    font-size: 14px;
+}
+
+/* MESSAGE AREA */
+
+.messageArea {
+    flex: 1;
+    overflow-y: auto;
+    padding: 20px 28px;
+}
+
+.chatDate {
+    text-align: center;
+    margin: 5px 0 25px;
+}
+
+.chatDate span {
+    background: #eaf1f8;
+    color: #8194a9;
+    padding: 7px 13px;
+    border-radius: 20px;
+    font-size: 11px;
+}
+
+.welcomeMessage {
+    max-width: 350px;
+    margin: 0 auto 25px;
+    text-align: center;
+    padding: 20px;
+}
+
+.welcomeIcon {
+    width: 42px;
+    height: 42px;
+    margin: 0 auto 12px;
+    border-radius: 14px;
+    background: #eaf5ff;
+    color: #1688e8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+}
+
+.welcomeMessage strong {
+    color: #315578;
+    font-size: 14px;
+}
+
+.welcomeMessage p {
+    color: #8b9db1;
+    font-size: 12px;
+    line-height: 1.6;
+    margin-top: 8px;
+}
+
+.messageRow {
+    display: flex;
+    align-items: flex-end;
+    gap: 10px;
+    margin-bottom: 18px;
+}
+
+.doctorMessage {
+    justify-content: flex-start;
+}
+
+.patientMessage {
+    justify-content: flex-end;
+}
+
+.messageAvatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 11px;
+    object-fit: cover;
+}
+
+.messageBubble {
+    max-width: 70%;
+    padding: 13px 16px 9px;
+    border-radius: 17px;
+    box-shadow: 0 3px 10px rgba(44, 84, 123, 0.04);
+}
+
+.doctorMessage .messageBubble {
+    background: white;
+    border: 1px solid #edf1f6;
+    border-bottom-left-radius: 5px;
+}
+
+.patientMessage .messageBubble {
+    background: #1688e8;
+    color: white;
+    border-bottom-right-radius: 5px;
+}
+
+.messageBubble p {
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+    word-break: break-word;
+}
+
+.messageBubble span {
+    display: block;
+    text-align: right;
+    font-size: 10px;
+    margin-top: 7px;
+    opacity: 0.65;
+}
+
+/* INPUT */
+
+.inputSection {
+    padding: 15px 24px 20px;
+    background: white;
+    border-top: 1px solid #eaf0f6;
+}
+
+.inputBox {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 8px;
+    background: #f5f8fc;
+    border: 1px solid #e7eef5;
+    border-radius: 15px;
+}
+
+.inputBox input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    outline: none;
+    background: transparent;
+    color: #315578;
+    font-size: 13px;
+    padding: 10px 0;
+}
+
+.inputBox input::placeholder {
+    color: #9aabba;
+}
+
+.attachButton {
+    width: 38px;
+    height: 38px;
+    border: none;
+    border-radius: 11px;
+    background: #e7f2fc;
+    color: #1688e8;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+.sendButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border: none;
+    border-radius: 11px;
+    background: #1688e8;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.sendButton:hover:not(:disabled) {
+    background: #0876d1;
+}
+
+.sendButton:disabled {
+    background: #b7d8f5;
+    cursor: not-allowed;
+}
+
+.inputDisclaimer {
+    margin: 10px 0 0;
+    text-align: center;
+    font-size: 10px;
+    color: #a0afbe;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1000px) {
+    .page {
+        padding: 15px;
+    }
+
+    .chatWrapper {
+        grid-template-columns: 280px 1fr;
+        height: calc(100vh - 30px);
+        min-height: 650px;
+    }
+}
+
+@media (max-width: 700px) {
+    .page {
+        padding: 0;
+    }
+
+    .chatWrapper {
+        height: 100vh;
+        min-height: 0;
+        border-radius: 0;
+        grid-template-columns: 1fr;
+    }
+
+    .sidebar {
+        display: none;
+    }
+
+    .chatHeader {
+        padding: 15px;
+    }
+
+    .consultationInfo {
+        margin: 12px;
+        padding: 12px;
+    }
+
+    .messageArea {
+        padding: 15px;
+    }
+
+    .inputSection {
+        padding: 12px;
+    }
+
+    .messageBubble {
+        max-width: 85%;
+    }
+
+    .consultationDetails strong {
+        font-size: 11px;
+    }
+
+    .consultationPrice strong {
+        font-size: 12px;
+    }
+}
