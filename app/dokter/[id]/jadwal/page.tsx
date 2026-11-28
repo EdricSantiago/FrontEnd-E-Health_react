@@ -7,10 +7,12 @@ import Image from "next/image";
 import Link from "next/link";
 import { doctors } from "@/lib/doctors";
 import styles from "./jadwal.module.css";
+import { useRouter } from "next/navigation";
 
 export default function JadwalDokterPage() {
     const params = useParams();
     const id = params.id as string;
+    const router = useRouter();
 
     const doctor = doctors.find(
         (item) => item.id.toString() === id
@@ -87,7 +89,9 @@ export default function JadwalDokterPage() {
             return;
         }
 
-        setConfirmed(true);
+        router.push(
+            `/dokter/${doctor.id}/booking?date=${selectedDate}&time=${selectedTime}`
+        );
     };
 
     return (

@@ -1,0 +1,480 @@
+
+.container {
+    min-height: 100vh;
+    padding: 35px 7% 60px;
+    background-color: #f5f8fd;
+}
+
+.content {
+    max-width: 1200px;
+    margin: auto;
+}
+
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 25px;
+    color: #8996a8;
+    font-size: 13px;
+}
+
+.breadcrumb a {
+    color: #2f80ed;
+    text-decoration: none;
+}
+
+/* Header */
+.header {
+    margin-bottom: 30px;
+}
+
+.header > span {
+    display: inline-block;
+    padding: 7px 13px;
+    color: #2f80ed;
+    background-color: #e8f2ff;
+    border-radius: 20px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.header h1 {
+    margin: 13px 0 8px;
+    color: #263b59;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+.header p {
+    color: #8795a9;
+    font-size: 14px;
+}
+
+/* Layout */
+.bookingLayout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.7fr) minmax(280px, 0.9fr);
+    gap: 25px;
+    align-items: start;
+}
+
+.formCard,
+.summaryCard {
+    padding: 30px;
+    background-color: white;
+    border: 1px solid #e6edf5;
+    border-radius: 16px;
+    box-shadow: 0 4px 15px rgba(30, 70, 120, 0.04);
+}
+
+/* Section Heading */
+.sectionHeading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 28px;
+}
+
+.headingIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    height: 45px;
+    background-color: #edf5ff;
+    border-radius: 12px;
+    font-size: 21px;
+}
+
+.sectionHeading h2 {
+    margin-bottom: 5px;
+    color: #263b59;
+    font-size: 19px;
+}
+
+.sectionHeading p {
+    margin: 0;
+    color: #8795a9;
+    font-size: 12px;
+}
+
+/* Form */
+.formGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-bottom: 22px;
+}
+
+.formGroup label {
+    color: #34445b;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.formGroup label span {
+    color: #e05252;
+}
+
+.formGroup input:not([type="radio"]),
+.formGroup textarea {
+    width: 100%;
+    padding: 13px 15px;
+    border: 1px solid #dce5ef;
+    border-radius: 9px;
+    outline: none;
+    color: #263b59;
+    background-color: white;
+    font-family: inherit;
+    font-size: 13px;
+    transition: 0.2s;
+}
+
+.formGroup input:focus,
+.formGroup textarea:focus {
+    border-color: #2f80ed;
+    box-shadow: 0 0 0 3px rgba(47, 128, 237, 0.08);
+}
+
+.formGroup textarea {
+    resize: vertical;
+}
+
+.formGroup input::placeholder,
+.formGroup textarea::placeholder {
+    color: #a0acbc;
+}
+
+.formGroup small {
+    color: #8996a8;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.formRow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+/* Consultation Method */
+.methodList {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 13px;
+}
+
+.methodOption {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border: 1px solid #dce5ef;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.methodOption input {
+    accent-color: #2f80ed;
+}
+
+.methodOption > span {
+    font-size: 23px;
+}
+
+.methodOption div {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.methodOption strong {
+    color: #263b59;
+    font-size: 13px;
+}
+
+.methodOption small {
+    color: #8795a9;
+    font-size: 11px;
+}
+
+.methodActive {
+    background-color: #f0f6ff;
+    border-color: #2f80ed;
+}
+
+/* Privacy */
+.privacyNote {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+    background-color: #edf5ff;
+    border-radius: 10px;
+}
+
+.privacyNote span {
+    font-size: 18px;
+}
+
+.privacyNote p {
+    margin: 0;
+    color: #718096;
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* Summary */
+.summaryCard {
+    position: sticky;
+    top: 25px;
+}
+
+.summaryCard h2 {
+    color: #263b59;
+    font-size: 20px;
+    margin-bottom: 7px;
+}
+
+.summarySubtitle {
+    color: #8795a9;
+    font-size: 12px;
+    margin-bottom: 22px;
+}
+
+.doctorInfo {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+}
+
+.doctorImage {
+    width: 75px;
+    height: 75px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+.doctorInfo div {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.doctorInfo strong {
+    color: #263b59;
+    font-size: 14px;
+}
+
+.doctorInfo span {
+    color: #2f80ed;
+    font-size: 12px;
+}
+
+.divider {
+    height: 1px;
+    margin: 20px 0;
+    background-color: #edf1f6;
+}
+
+.summaryItem {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 17px;
+}
+
+.summaryItem span {
+    color: #8795a9;
+    font-size: 12px;
+}
+
+.summaryItem strong {
+    color: #263b59;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.priceRow,
+.totalRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.priceRow span,
+.totalRow span {
+    color: #718096;
+    font-size: 13px;
+}
+
+.priceRow strong {
+    color: #263b59;
+    font-size: 14px;
+}
+
+.totalRow {
+    margin-top: 20px;
+}
+
+.totalRow strong {
+    color: #2f80ed;
+    font-size: 19px;
+}
+
+.submitButton {
+    width: 100%;
+    margin-top: 25px;
+    padding: 14px;
+    border: none;
+    border-radius: 9px;
+    background-color: #2f80ed;
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.submitButton:hover {
+    background-color: #1769d2;
+}
+
+.summaryNote {
+    margin-top: 15px;
+    color: #9aa6b5;
+    font-size: 11px;
+    line-height: 1.7;
+    text-align: center;
+}
+
+.changeSchedule {
+    display: block;
+    margin-top: 18px;
+    color: #2f80ed;
+    text-align: center;
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Success */
+.successCard {
+    max-width: 650px;
+    margin: 40px auto;
+    padding: 45px 35px;
+    background-color: white;
+    border: 1px solid #e6edf5;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(30, 70, 120, 0.05);
+    text-align: center;
+}
+
+.successIcon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background-color: #e5f8ef;
+    color: #159b66;
+    font-size: 35px;
+    font-weight: 700;
+}
+
+.successCard h2 {
+    color: #263b59;
+    font-size: 23px;
+    margin-bottom: 12px;
+}
+
+.successCard > p {
+    color: #8795a9;
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+.successDetails {
+    margin: 25px 0;
+    padding: 20px;
+    background-color: #f5f8fd;
+    border-radius: 10px;
+    text-align: left;
+}
+
+.successDetails p {
+    margin-bottom: 10px;
+    color: #52647a;
+    font-size: 13px;
+}
+
+.successDetails p:last-child {
+    margin-bottom: 0;
+}
+
+.primaryButton {
+    display: inline-block;
+    padding: 13px 25px;
+    background-color: #2f80ed;
+    color: white;
+    border-radius: 9px;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.notFound {
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.notFound a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #2f80ed;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .bookingLayout {
+        grid-template-columns: 1fr;
+    }
+
+    .summaryCard {
+        position: static;
+    }
+}
+
+@media (max-width: 600px) {
+    .container {
+        padding: 25px 5% 45px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .formCard,
+    .summaryCard {
+        padding: 22px 18px;
+    }
+
+    .formRow {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .methodList {
+        grid-template-columns: 1fr;
+    }
+
+    .successCard {
+        padding: 35px 20px;
+    }
+}
