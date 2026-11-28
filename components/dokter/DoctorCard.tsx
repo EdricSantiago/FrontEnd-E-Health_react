@@ -1,4 +1,3 @@
-
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./DoctorCard.module.css";
@@ -65,12 +64,21 @@ export default function DoctorCard({ doctor }: DoctorCardProps) {
                     </strong>
                 </div>
 
-                <Link
-                    href={`/dokter/${doctor.id}`}
-                    className={styles.button}
-                >
-                    Lihat Detail →
-                </Link>
+                <div style={{ display: "flex", gap: "8px", flexDirection: "column" }}>
+                    <Link
+                        href={`/dokter/${doctor.id}`}
+                        className={styles.button}
+                    >
+                        Lihat Detail →
+                    </Link>
+
+                    <Link
+                        href={`/chat?id=${doctor.id}`}
+                        className={styles.button}
+                    >
+                        💬 Chat Dokter
+                    </Link>
+                </div>
             </div>
         </div>
     );
