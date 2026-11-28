@@ -78,3 +78,36 @@ export async function PUT(
     );
   }
 }
+
+export async function DELETE(
+  request: Request,
+  { params }: { params: Promise<{ id: string }> }
+) {
+  try {
+    const { id } = await params;
+
+    const deletedDoctor = await db
+      .delete(doctors)
+      .where(eq(doctors.id, id))
+      .returning();
+
+    if (deletedDoctor.length === 0) {
+      return NextResponse.json(
+        { error: "Dokter tidak ditemukan" },
+        { status: 404 }
+      );
+    }
+
+    return NextResponse.json({
+      message: "Dokter berhasil dihapus",
+      data: deletedDoctor[0],
+    });
+  } catch (error) {
+    console.error("Gagal menghapus dokter:", error);
+
+    return NextResponse.json(
+      { error: "Gagal menghapus dokter" },
+      { status: 500 }
+    );
+  }
+}
