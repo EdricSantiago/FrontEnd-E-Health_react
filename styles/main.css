@@ -1,16 +1,13 @@
-@import url("base/reset.css");
-
-@import url("layouts/login_wrapper.css");
-
-@import url("components/card.css");
-@import url("components/input.css");
-@import url("components/button.css");
-@import url("components/product_card.css");
-@import url("components/bottom_nav.css");
-
-@import url("pages/login.css");
-@import url("pages/toko_kesehatan.css");
-@import url("pages/home.css");
-@import url("pages/profile.css");
-@import url("pages/riwayat.css");
-@import url("pages/pengaturan.css");
+@import "./base/reset.css";
+@import "./layouts/login_wrapper.css";
+@import "./components/card.css";
+@import "./components/input.css";
+@import "./components/button.css";
+@import "./components/product_card.css";
+@import "./components/bottom_nav.css";
+@import "./pages/login.css";
+@import "./pages/toko_kesehatan.css";
+@import "./pages/home.css";
+@import "./pages/profile.css";
+@import "./pages/riwayat.css";
+@import "./pages/pengaturan.css";

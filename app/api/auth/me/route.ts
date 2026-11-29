@@ -1,4 +1,4 @@
-import { NextResponse } from "next/server";
+import { NextResponse, connection } from "next/server";
 
 import { getSessionUser } from "@/lib/server/auth";
 import {
@@ -7,6 +7,8 @@ import {
 } from "@/lib/server/admin-auth";
 
 export async function GET() {
+    await connection();
+
     try {
         if (await isAdminLoggedIn()) {
             return NextResponse.json({
@@ -17,16 +19,16 @@ export async function GET() {
                 },
             });
         }
-        
+
         const user = await getSessionUser();
-        
+
         if (!user) {
             return NextResponse.json(
                 { user: null },
                 { status: 401 }
             );
         }
-        
+
         return NextResponse.json({
             user: {
                 ...user,
@@ -35,7 +37,7 @@ export async function GET() {
         });
     } catch (error) {
         console.error("Gagal memeriksa sesi:", error);
-        
+
         return NextResponse.json(
             { user: null },
             { status: 503 }

@@ -65,4 +65,3 @@ export default function InformasiGiziHtmlPage() {
     </>
   );
 }
-'@ | Set-Content -Path "app/layanan/gizi/info/page.tsx" -Encoding UTF8

@@ -1,27 +1,28 @@
 @import "tailwindcss";
-@import url("../styles/main.css");
-@import url("../styles/pages/refresh.css");
-@import url("../styles/pages/dark.css");
+@import "../styles/main.css";
+@import "../styles/pages/refresh.css";
+@import "../styles/pages/dark.css";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+    --background: #ffffff;
+    --foreground: #171717;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+    --color-background: var(--background);
+    --color-foreground: var(--foreground);
+    --font-sans: var(--font-geist-sans);
+    --font-mono: var(--font-geist-mono);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: Arial, Helvetica, sans-serif;
 }
 
 /* NAVBAR HOMECARE & JANJI OFFLINE */
+
 .feature-nav {
     display: flex;
     justify-content: center;
@@ -59,6 +60,8 @@ body {
 .feature-nav-icon {
     font-size: 17px;
 }
+
+/* RESPONSIVE */
 
 @media (max-width: 600px) {
     .feature-nav {

@@ -28,7 +28,8 @@
     "drizzle-kit": "^1.0.0-rc.5-ab785fc",
     "eslint": "^9",
     "eslint-config-next": "16.4.6",
-    "tailwindcss": "^4.3.3",
+    "postcss": "^8.5.34",
+    "tailwindcss": "^4.3.5",
     "tsx": "^4.23.15",
     "typescript": "^5"
   }

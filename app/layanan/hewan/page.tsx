@@ -198,4 +198,3 @@ export default function KesehatanHewanHtmlPage() {
     </>
   );
 }
-'@ | Set-Content -Path "app/layanan/hewan/page.tsx" -Encoding UTF8
