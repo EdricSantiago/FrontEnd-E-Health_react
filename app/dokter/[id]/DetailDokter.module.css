@@ -495,12 +495,33 @@
   .bookingButton,
   .backButton {
     width: calc(100% - 48px);
-    margin-left: 24px;
-    margin-right: 24px;
+    margin: 0 24px 4px;
   }
 
   .breadcrumb {
     font-size: 12px;
     margin-bottom: 18px;
   }
+}
+
+.chatButton {
+  width: calc(100% - 48px);
+  margin: 0 24px 12px;
+  padding: 12px 16px;
+  border: none;
+  border-radius: 12px;
+  background: #e8f5fc;
+  color: #1682bd;
+  font-size: 14px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.chatButton:hover {
+  background: #d8eef9;
+  transform: translateY(-1px);
 }

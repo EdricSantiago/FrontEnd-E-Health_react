@@ -4,7 +4,6 @@ import { chatMessages } from "../../../db/schema/chatMessages";
 import { doctors } from "../../../db/schema/doctors";
 import { eq, and, asc } from "drizzle-orm";
 
-// GET riwayat chat
 export async function GET(request: Request) {
   try {
     const { searchParams } = new URL(request.url);

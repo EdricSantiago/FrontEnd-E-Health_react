@@ -1,0 +1,720 @@
+
+.page {
+  min-height: 100vh;
+  background: #f4f8fc;
+  padding: 36px 20px 60px;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.backButton {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #e1eaf2;
+  background: white;
+  color: #347da8;
+  border-radius: 14px;
+  font-size: 22px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.backButton:hover {
+  background: #edf7fc;
+  transform: translateY(-1px);
+}
+
+.pageHeader h1 {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 750;
+  color: #173d59;
+}
+
+.pageHeader p {
+  margin: 6px 0 0;
+  color: #7b91a3;
+  font-size: 14px;
+}
+
+.chatLayout {
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr);
+  gap: 24px;
+  align-items: stretch;
+}
+
+/* SIDEBAR */
+
+.doctorSidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.doctorCard,
+.infoCard,
+.helpCard,
+.chatPanel {
+  background: white;
+  border: 1px solid #e7eef4;
+  border-radius: 22px;
+  box-shadow: 0 5px 20px rgba(38, 86, 119, 0.04);
+}
+
+.doctorCard {
+  padding: 28px 22px;
+  text-align: center;
+}
+
+.doctorImageWrapper {
+  width: 112px;
+  height: 112px;
+  position: relative;
+  margin: 0 auto 18px;
+}
+
+.doctorImage,
+.doctorPlaceholder {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.doctorPlaceholder {
+  background: linear-gradient(135deg, #e4f5fc, #cceaf8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+}
+
+.onlineIndicator {
+  position: absolute;
+  right: 5px;
+  bottom: 5px;
+  width: 18px;
+  height: 18px;
+  background: #28bd87;
+  border: 3px solid white;
+  border-radius: 50%;
+}
+
+.doctorLabel {
+  display: block;
+  color: #8ba1b2;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.8px;
+  margin-bottom: 8px;
+}
+
+.doctorInfo h2 {
+  margin: 0;
+  color: #1c4867;
+  font-size: 20px;
+  font-weight: 750;
+}
+
+.specialty {
+  margin: 8px 0;
+  color: #2392c7;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.hospital {
+  margin: 12px 0 0;
+  color: #7c91a1;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.statusBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #eafaf3;
+  color: #22976c;
+  padding: 9px 14px;
+  border-radius: 30px;
+  font-size: 12px;
+  font-weight: 650;
+  margin-top: 20px;
+}
+
+.statusBadge span {
+  width: 7px;
+  height: 7px;
+  background: #27b982;
+  border-radius: 50%;
+}
+
+/* CONSULTATION TIPS */
+
+.infoCard {
+  padding: 22px;
+}
+
+.infoCard h3 {
+  margin: 0 0 16px;
+  color: #264e6a;
+  font-size: 16px;
+}
+
+.infoCard ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+.infoCard li {
+  color: #7c91a1;
+  font-size: 13px;
+  line-height: 1.7;
+  margin-bottom: 9px;
+}
+
+.infoCard li:last-child {
+  margin-bottom: 0;
+}
+
+.helpCard {
+  padding: 18px;
+  display: flex;
+  align-items: flex-start;
+  gap: 13px;
+  background: #f0f9fd;
+  border-color: #dceff8;
+}
+
+.helpIcon {
+  width: 38px;
+  height: 38px;
+  background: #dff2fb;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.helpCard strong {
+  color: #34799f;
+  font-size: 13px;
+}
+
+.helpCard p {
+  margin: 6px 0 0;
+  color: #7b95a8;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* CHAT PANEL */
+
+.chatPanel {
+  min-height: 700px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.chatHeader {
+  padding: 22px 26px;
+  border-bottom: 1px solid #edf2f6;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: white;
+}
+
+.chatDoctor {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.smallAvatar {
+  width: 48px;
+  height: 48px;
+  background: #e6f4fb;
+  border-radius: 15px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+  flex-shrink: 0;
+}
+
+.smallAvatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.chatDoctor h2 {
+  margin: 0;
+  color: #244b68;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.onlineText {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 6px;
+  color: #2ca77d;
+  font-size: 12px;
+}
+
+.onlineText span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2dbd88;
+}
+
+.secureBadge {
+  padding: 8px 12px;
+  border-radius: 20px;
+  background: #f0f8fc;
+  color: #4385a9;
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* MESSAGES */
+
+.chatMessages {
+  flex: 1;
+  padding: 28px;
+  overflow-y: auto;
+  background: #fbfdff;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.dateDivider {
+  display: flex;
+  justify-content: center;
+}
+
+.dateDivider span {
+  background: #eef4f8;
+  color: #90a3b2;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 11px;
+}
+
+.welcomeMessage {
+  max-width: 420px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  background: #edf8fd;
+  border: 1px solid #e0f1f9;
+  padding: 14px 16px;
+  border-radius: 15px;
+}
+
+.welcomeMessage > span {
+  font-size: 18px;
+}
+
+.welcomeMessage p {
+  margin: 0;
+  color: #5485a2;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.messageRow {
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.doctorRow {
+  justify-content: flex-start;
+}
+
+.patientRow {
+  justify-content: flex-end;
+}
+
+.messageAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 11px;
+  background: #e8f4fb;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 17px;
+  flex-shrink: 0;
+}
+
+.messageBubble {
+  max-width: min(75%, 450px);
+  padding: 14px 16px 10px;
+  border-radius: 18px;
+}
+
+.messageBubble p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.doctorBubble {
+  background: white;
+  color: #52758c;
+  border: 1px solid #e7eef4;
+  border-bottom-left-radius: 5px;
+}
+
+.patientBubble {
+  background: linear-gradient(135deg, #299bd0, #2088c0);
+  color: white;
+  border-bottom-right-radius: 5px;
+}
+
+.messageTime {
+  display: block;
+  margin-top: 8px;
+  text-align: right;
+  font-size: 10px;
+  opacity: 0.7;
+}
+
+.checkMark {
+  color: #d4f2ff;
+}
+
+/* INPUT */
+
+.chatInputArea {
+  padding: 20px 24px 18px;
+  background: white;
+  border-top: 1px solid #edf2f6;
+}
+
+.inputWrapper {
+  display: flex;
+  gap: 12px;
+  padding: 7px;
+  border: 1px solid #e1ebf2;
+  background: #f9fcfe;
+  border-radius: 16px;
+  transition: 0.2s;
+}
+
+.inputWrapper:focus-within {
+  border-color: #75c2e5;
+  box-shadow: 0 0 0 3px rgba(74, 169, 213, 0.1);
+}
+
+.inputWrapper input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 10px 12px;
+  color: #315a75;
+  font-size: 14px;
+}
+
+.inputWrapper input::placeholder {
+  color: #a5b6c3;
+}
+
+.sendButton {
+  border: none;
+  background: #2496ca;
+  color: white;
+  border-radius: 12px;
+  padding: 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.sendButton:hover:not(:disabled) {
+  background: #167eb3;
+  transform: translateY(-1px);
+}
+
+.sendButton:disabled {
+  background: #c7dce8;
+  cursor: not-allowed;
+}
+
+.inputHint {
+  margin: 10px 0 0;
+  text-align: center;
+  color: #a0b1be;
+  font-size: 11px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .chatLayout {
+    grid-template-columns: 240px minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .chatPanel {
+    min-height: 650px;
+  }
+
+  .doctorCard {
+    padding: 22px 16px;
+  }
+}
+
+@media (max-width: 700px) {
+  .page {
+    padding: 24px 14px 40px;
+  }
+
+  .pageHeader h1 {
+    font-size: 23px;
+  }
+
+  .chatLayout {
+    grid-template-columns: 1fr;
+  }
+
+  .doctorSidebar {
+    gap: 12px;
+  }
+
+  .doctorCard {
+    padding: 18px;
+    display: flex;
+    align-items: center;
+    text-align: left;
+    gap: 16px;
+  }
+
+  .doctorImageWrapper {
+    width: 75px;
+    height: 75px;
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  .doctorInfo {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .doctorInfo h2 {
+    font-size: 17px;
+  }
+
+  .doctorLabel {
+    margin-bottom: 5px;
+  }
+
+  .hospital {
+    font-size: 11px;
+  }
+
+  .statusBadge {
+    display: none;
+  }
+
+  .infoCard,
+  .helpCard {
+    display: none;
+  }
+
+  .chatPanel {
+    min-height: 600px;
+  }
+
+  .chatHeader {
+    padding: 16px;
+  }
+
+  .chatMessages {
+    padding: 18px 14px;
+    gap: 18px;
+  }
+
+  .chatInputArea {
+    padding: 14px;
+  }
+
+  .messageBubble {
+    max-width: 85%;
+  }
+
+  .secureBadge {
+    font-size: 10px;
+    padding: 7px 9px;
+  }
+}
+
+@media (max-width: 420px) {
+  .headerActions {
+    display: none;
+  }
+
+  .inputWrapper {
+    gap: 6px;
+  }
+
+  .sendButton {
+    padding: 0 12px;
+  }
+
+  .sendButton span:first-child {
+    display: none;
+  }
+}
+
+
+/* PATIENT IDENTITY FORM */
+.patientForm {
+  max-width: 460px;
+  width: 100%;
+  margin: auto;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+}
+
+.patientFormIcon {
+  width: 58px;
+  height: 58px;
+  background: #e9f6fc;
+  border-radius: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 27px;
+  margin-bottom: 18px;
+}
+
+.patientForm h2 {
+  margin: 0;
+  color: #244b68;
+  font-size: 22px;
+}
+
+.patientForm > p {
+  margin: 10px 0 24px;
+  color: #8198a9;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.patientForm label {
+  margin: 14px 0 8px;
+  color: #42667f;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.patientForm input {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 14px;
+  border: 1px solid #e0eaf1;
+  border-radius: 12px;
+  outline: none;
+  background: #f9fcfe;
+  color: #345c76;
+  font-size: 14px;
+}
+
+.patientForm input:focus {
+  border-color: #72bfe2;
+  box-shadow: 0 0 0 3px rgba(72, 166, 211, 0.1);
+}
+
+.startChatButton {
+  margin-top: 24px;
+  width: 100%;
+  border: none;
+  border-radius: 12px;
+  padding: 14px;
+  background: #2496ca;
+  color: white;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.startChatButton:hover {
+  background: #167eb3;
+  transform: translateY(-1px);
+}
+
+.errorMessage {
+  margin: 12px 20px;
+  padding: 12px 14px;
+  background: #fff1f1;
+  color: #d65b5b;
+  border: 1px solid #ffe0e0;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.loadingState {
+  background: white;
+  padding: 40px;
+  text-align: center;
+  border-radius: 18px;
+  color: #6c91a8;
+}
+
+.loadingMessages {
+  text-align: center;
+  color: #8ba5b7;
+  font-size: 13px;
+  padding: 20px;
+}
+
+.emptyChat {
+  text-align: center;
+  color: #91a7b7;
+  background: white;
+  padding: 22px;
+  border: 1px dashed #dce9f1;
+  border-radius: 14px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+@media (max-width: 700px) {
+  .patientForm {
+    padding: 24px 18px;
+  }
+}
