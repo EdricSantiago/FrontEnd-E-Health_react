@@ -206,4 +206,3 @@ export default function DietGiziHtmlPage() {
     </>
   );
 }
-'@ | Set-Content -Path "app/layanan/gizi/page.tsx" -Encoding UTF8

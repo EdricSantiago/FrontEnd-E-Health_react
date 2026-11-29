@@ -62,4 +62,3 @@ export default function InformasiHewanHtmlPage() {
     </>
   );
 }
-'@ | Set-Content -Path "app/layanan/hewan/info/page.tsx" -Encoding UTF8

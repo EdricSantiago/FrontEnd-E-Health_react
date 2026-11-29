@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
+import { Suspense } from "react";
 
 import { SiteChrome } from "@/components/SiteChrome";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -21,22 +22,20 @@ export const metadata: Metadata = {
     description: "Layanan kesehatan digital HeiDoc",
 };
 
-export default function RootLayout({
-    children,
-}: {
-    children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
     return (
         <html
-        lang="id"
-        suppressHydrationWarning
-        className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+            lang="id"
+            suppressHydrationWarning
+            className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
         >
-        <body className="min-h-full flex flex-col">
-        <ThemeProvider>
-        <SiteChrome>{children}</SiteChrome>
-        </ThemeProvider>
-        </body>
+            <body className="min-h-full flex flex-col">
+                <ThemeProvider>
+                    <Suspense fallback={<div>Memuat HeiDoc...</div>}>
+                        <SiteChrome>{children}</SiteChrome>
+                    </Suspense>
+                </ThemeProvider>
+            </body>
         </html>
     );
 }
