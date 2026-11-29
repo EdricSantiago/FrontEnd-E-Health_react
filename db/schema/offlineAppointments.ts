@@ -21,13 +21,13 @@ export const offlineAppointments = pgTable("offline_appointments", {
 
   patientPhone: varchar("patient_phone", { length: 20 }).notNull(),
 
-  hospital: varchar("hospital", { length: 150 }).notNull(),
+  hospital: varchar("clinic_location", { length: 255 }).notNull(),
 
-  date: date("date").notNull(),
+  date: date("appointment_date").notNull(),
 
-  time: time("time").notNull(),
+  time: time("appointment_time").notNull(),
 
-  complaint: text("complaint"),
+  complaint: text("notes"),
 
   status: varchar("status", { length: 30 })
     .default("pending")
