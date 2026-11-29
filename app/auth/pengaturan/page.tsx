@@ -2,6 +2,8 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { api } from "@/lib/client/api";
+import { ThemeSelect } from "@/components/ThemeSelect";
+
 type Settings = {
     language: "id" | "en";
     notifications: boolean;
@@ -44,6 +46,7 @@ export default function PengaturanPage() {
         {error && <p role="alert">{error}</p>}
         {saved && <p role="status">{saved}</p>}
         <div className="settings-list">
+        <ThemeSelect />
         <Link href="/layanan/bmi/faq" className="settings-row">
         <span className="settings-icon">❓</span>
         <span className="settings-label">Bantuan</span>
