@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useEffect, useState } from "react";
@@ -64,14 +63,14 @@ export default function DetailDokterPage() {
   return (
     <main className={styles.page}>
       <div className={styles.container}>
-        {/* Breadcrumb */}
+        
         <div className={styles.breadcrumb}>
           <button onClick={() => router.push("/dokter")}>Dokter</button>
           <span>/</span>
           <span>Detail Dokter</span>
         </div>
 
-        {/* Profile Hero */}
+        
         <section className={styles.profileCard}>
           <div className={styles.profileTop}>
             <div className={styles.photoWrapper}>
@@ -84,13 +83,12 @@ export default function DetailDokterPage() {
               ) : (
                 <div className={styles.imagePlaceholder}>👨‍⚕️</div>
               )}
+
               <span className={styles.onlineBadge}></span>
             </div>
 
             <div className={styles.profileInfo}>
-              <span className={styles.verified}>
-                ✓ Dokter terdaftar
-              </span>
+              <span className={styles.verified}>✓ Dokter terdaftar</span>
 
               <h1>{doctor.name}</h1>
               <p className={styles.specialty}>{doctor.specialty}</p>
@@ -108,7 +106,7 @@ export default function DetailDokterPage() {
             </div>
           </div>
 
-          {/* Statistics */}
+          
           <div className={styles.stats}>
             <div className={styles.statItem}>
               <span className={styles.statIcon}>🩺</span>
@@ -136,10 +134,10 @@ export default function DetailDokterPage() {
           </div>
         </section>
 
-        {/* Content */}
+        
         <div className={styles.contentGrid}>
           <div className={styles.mainContent}>
-            {/* About */}
+            
             <section className={styles.sectionCard}>
               <div className={styles.sectionHeading}>
                 <span className={styles.headingIcon}>👨‍⚕️</span>
@@ -152,7 +150,6 @@ export default function DetailDokterPage() {
               </p>
             </section>
 
-            {/* Information */}
             <section className={styles.sectionCard}>
               <div className={styles.sectionHeading}>
                 <span className={styles.headingIcon}>📋</span>
@@ -178,13 +175,11 @@ export default function DetailDokterPage() {
             </section>
           </div>
 
-          {/* Booking Sidebar */}
+          
           <aside className={styles.bookingCard}>
             <div className={styles.bookingHeader}>
               <span className={styles.bookingLabel}>Biaya konsultasi</span>
-              <h2>
-                Rp {formatPrice(doctor.price)}
-              </h2>
+              <h2>Rp {formatPrice(doctor.price)}</h2>
               <p>per sesi konsultasi</p>
             </div>
 
@@ -195,11 +190,19 @@ export default function DetailDokterPage() {
             </div>
 
             <button
-              className={styles.bookingButton}
+              className={styles.chatButton}
+              onClick={() => router.push(`/chat?doctorId=${doctor.id}`)}
+            >
+              <span>💬 Chat Dokter</span>
+              <span>→</span>
+            </button>
+
+            
+            <button
+              className={styles.backButton}
               onClick={() => router.push(`/dokter/${doctor.id}/jadwal`)}
             >
               Lihat Jadwal Dokter
-              <span>→</span>
             </button>
 
             <button
