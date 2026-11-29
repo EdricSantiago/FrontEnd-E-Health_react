@@ -42,7 +42,7 @@ export default function JadwalDokterPage() {
   const [currentMonth, setCurrentMonth] = useState(new Date());
   const [monthNavigated, setMonthNavigated] = useState(false);
 
-  // Fetch data dokter dan jadwal dari API/database
+  // Fetch dokter dan jadwal
   useEffect(() => {
     const fetchData = async () => {
       try {
@@ -86,7 +86,7 @@ export default function JadwalDokterPage() {
     fetchData();
   }, [doctorId]);
 
-  // Tanggal yang mempunyai jadwal tersedia dari database
+  // Tanggal yang tersedia
   const availableDates = useMemo(() => {
     const dates = Array.from(
       new Set(
@@ -100,12 +100,18 @@ export default function JadwalDokterPage() {
     return dates.sort();
   }, [schedules]);
 
-  // Tanggal aktif: pilihan user atau tanggal pertama yang tersedia
+  // Tanggal aktif
   const activeDate = selectedDate || availableDates[0] || "";
 
-  // Bulan kalender
+  // Tentukan bulan kalender
   const calendarMonth = useMemo(() => {
-    if (!monthNavigated && !selectedDate && availableDates.length > 0) {
+    // Saat pertama kali membuka halaman, langsung tampilkan
+    // bulan pertama yang mempunyai jadwal
+    if (
+      !monthNavigated &&
+      !selectedDate &&
+      availableDates.length > 0
+    ) {
       const firstAvailable = new Date(
         `${availableDates[0]}T00:00:00`
       );
@@ -117,6 +123,7 @@ export default function JadwalDokterPage() {
       );
     }
 
+    // Jika user memilih tanggal, gunakan bulan tanggal tersebut
     if (selectedDate) {
       const selected = new Date(`${selectedDate}T00:00:00`);
 
@@ -127,6 +134,7 @@ export default function JadwalDokterPage() {
       );
     }
 
+    // Jika user navigasi kalender, gunakan bulan yang dipilih
     return new Date(
       currentMonth.getFullYear(),
       currentMonth.getMonth(),
@@ -134,7 +142,7 @@ export default function JadwalDokterPage() {
     );
   }, [availableDates, selectedDate, currentMonth, monthNavigated]);
 
-  // Jadwal sesuai tanggal aktif
+  // Jadwal sesuai tanggal
   const selectedDateSchedules = useMemo(() => {
     return schedules
       .filter(
@@ -145,7 +153,7 @@ export default function JadwalDokterPage() {
       .sort((a, b) => a.startTime.localeCompare(b.startTime));
   }, [schedules, activeDate]);
 
-  // Kalender
+  // Informasi bulan
   const monthYear = calendarMonth.toLocaleDateString("id-ID", {
     month: "long",
     year: "numeric",
@@ -163,7 +171,7 @@ export default function JadwalDokterPage() {
     0
   ).getDate();
 
-  // Kalender dimulai Senin
+  // Kalender dimulai dari Senin
   const startOffset = (firstDayOfMonth.getDay() + 6) % 7;
 
   const calendarDays = [
@@ -171,6 +179,7 @@ export default function JadwalDokterPage() {
     ...Array.from({ length: daysInMonth }, (_, i) => i + 1),
   ];
 
+  // Navigasi bulan kalender
   const changeMonth = (amount: number) => {
     setMonthNavigated(true);
 
@@ -182,6 +191,8 @@ export default function JadwalDokterPage() {
       )
     );
 
+    // Reset pilihan tanggal dan jam ketika pindah bulan
+    setSelectedDate("");
     setSelectedSchedule(null);
   };
 
@@ -227,7 +238,7 @@ export default function JadwalDokterPage() {
     );
   }
 
-  // Error / dokter tidak ditemukan
+  // Error
   if (error || !doctor) {
     return (
       <main className={styles.page}>
@@ -282,9 +293,7 @@ export default function JadwalDokterPage() {
                 className={styles.doctorImage}
               />
             ) : (
-              <div className={styles.doctorPlaceholder}>
-                👨‍⚕️
-              </div>
+              <div className={styles.doctorPlaceholder}>👨‍⚕️</div>
             )}
 
             <div className={styles.doctorInfo}>
@@ -348,7 +357,6 @@ export default function JadwalDokterPage() {
           ) : (
             <>
               <div className={styles.calendar}>
-                {/* Navigasi bulan */}
                 <div className={styles.calendarHeader}>
                   <button
                     className={styles.monthNav}
@@ -369,7 +377,6 @@ export default function JadwalDokterPage() {
                   </button>
                 </div>
 
-                {/* Grid kalender */}
                 <div className={styles.calendarGrid}>
                   {[
                     "Sen",
@@ -434,7 +441,6 @@ export default function JadwalDokterPage() {
                   })}
                 </div>
 
-                {/* Legend */}
                 <div className={styles.calendarLegend}>
                   <span>
                     <i className={styles.legendAvailable} />
@@ -448,7 +454,7 @@ export default function JadwalDokterPage() {
                 </div>
               </div>
 
-              {/* Time Slots */}
+              {/* Waktu konsultasi */}
               <div className={styles.timeSection}>
                 <div className={styles.timeHeader}>
                   <h3>Waktu konsultasi</h3>
@@ -481,8 +487,7 @@ export default function JadwalDokterPage() {
                           <span className={styles.timeIcon}>◷</span>
 
                           <span>
-                            {formatTime(schedule.startTime)}
-                            {" - "}
+                            {formatTime(schedule.startTime)} -{" "}
                             {formatTime(schedule.endTime)}
                           </span>
 
@@ -501,7 +506,7 @@ export default function JadwalDokterPage() {
           )}
         </section>
 
-        {/* Selected Schedule */}
+        {/* Jadwal terpilih */}
         {selectedSchedule && activeDate && (
           <section className={styles.selectedCard}>
             <div className={styles.selectedInfo}>
@@ -525,8 +530,8 @@ export default function JadwalDokterPage() {
             <button
               className={styles.bookingButton}
               onClick={() => {
-                alert(
-                  "Jadwal berhasil dipilih! Fitur Booking akan kita sambungkan selanjutnya."
+                router.push(
+                  `/booking?doctorId=${doctorId}&scheduleId=${selectedSchedule.id}`
                 );
               }}
             >
@@ -536,7 +541,7 @@ export default function JadwalDokterPage() {
           </section>
         )}
 
-        {/* Back Button */}
+        {/* Kembali */}
         <button
           className={styles.backButton}
           onClick={() => router.push(`/dokter/${doctorId}`)}
