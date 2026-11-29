@@ -1,7 +1,10 @@
+
 import { NextResponse } from "next/server";
-import { db } from "../../../db";
-import { doctors } from "../../../db/schema/doctors";
 import { eq } from "drizzle-orm";
+
+import { db } from "@/db";
+import { doctors } from "@/db/schema/doctors";
+import { requireAdmin } from "@/lib/server/admin-guard";
 
 export async function GET() {
   try {
@@ -12,7 +15,10 @@ export async function GET() {
 
     return NextResponse.json(data);
   } catch (error) {
-    console.error("Gagal mengambil data dokter:", error);
+    console.error(
+      "Gagal mengambil data dokter:",
+      error
+    );
 
     return NextResponse.json(
       { error: "Gagal mengambil data dokter" },
@@ -23,6 +29,13 @@ export async function GET() {
 
 export async function POST(request: Request) {
   try {
+    // Hanya Admin yang boleh menambah dokter
+    const denied = await requireAdmin(request);
+
+    if (denied) {
+      return denied;
+    }
+
     const body = await request.json();
 
     if (
@@ -32,28 +45,58 @@ export async function POST(request: Request) {
       body.price === undefined
     ) {
       return NextResponse.json(
-        { error: "Nama, spesialisasi, pengalaman, dan harga wajib diisi" },
+        {
+          error:
+            "Nama, spesialisasi, pengalaman, dan harga wajib diisi",
+        },
         { status: 400 }
       );
     }
 
-    const newDoctor = await db
+    const experience = Number(body.experience);
+    const price = Number(body.price);
+    const rating =
+      body.rating === undefined
+        ? 0
+        : Number(body.rating);
+
+    if (
+      !Number.isInteger(experience) ||
+      experience < 0 ||
+      !Number.isInteger(price) ||
+      price < 0 ||
+      !Number.isFinite(rating)
+    ) {
+      return NextResponse.json(
+        { error: "Data numerik dokter tidak valid" },
+        { status: 400 }
+      );
+    }
+
+    const [newDoctor] = await db
       .insert(doctors)
       .values({
-        name: body.name,
-        specialty: body.specialty,
+        name: String(body.name).trim(),
+        specialty: String(body.specialty).trim(),
         hospital: body.hospital || null,
-        experience: Number(body.experience),
-        price: Number(body.price),
-        rating: body.rating ? Number(body.rating) : 0,
+        experience,
+        price,
+        rating,
         image: body.image || null,
         description: body.description || null,
+        isActive: true,
       })
       .returning();
 
-    return NextResponse.json(newDoctor[0], { status: 201 });
+    return NextResponse.json(
+      newDoctor,
+      { status: 201 }
+    );
   } catch (error) {
-    console.error("Gagal menambahkan dokter:", error);
+    console.error(
+      "Gagal menambahkan dokter:",
+      error
+    );
 
     return NextResponse.json(
       { error: "Gagal menambahkan dokter" },

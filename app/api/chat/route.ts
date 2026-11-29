@@ -1,92 +1,139 @@
-import { NextResponse } from "next/server";
-import { db } from "../../../db";
-import { chatMessages } from "../../../db/schema/chatMessages";
-import { doctors } from "../../../db/schema/doctors";
-import { eq, and, asc } from "drizzle-orm";
+import {
+  NextResponse,
+  connection,
+} from "next/server";
+
+import { and, asc, eq } from "drizzle-orm";
+import { z } from "zod";
+
+import { db } from "@/db";
+import { chatMessages } from "@/db/schema/chatMessages";
+import { doctors } from "@/db/schema/doctors";
+
+import { getSessionUser } from "@/lib/server/auth";
+
+import {
+  fail,
+  serverError,
+  validOrigin,
+} from "@/lib/server/http";
+
+const querySchema = z.object({
+  doctorId: z.string().uuid(),
+});
+
+const messageSchema = z.object({
+  doctorId: z.string().uuid(),
+
+  patientName: z
+    .string()
+    .trim()
+    .min(2)
+    .max(150),
+
+  patientPhone: z
+    .string()
+    .trim()
+    .regex(/^[+0-9() .-]{8,20}$/),
+
+  message: z
+    .string()
+    .trim()
+    .min(1)
+    .max(2000),
+});
 
 export async function GET(request: Request) {
+  await connection();
+
   try {
-    const { searchParams } = new URL(request.url);
+    const user = await getSessionUser();
 
-    const doctorId = searchParams.get("doctorId");
-    const patientPhone = searchParams.get("patientPhone");
-
-    if (!doctorId || !patientPhone) {
-      return NextResponse.json(
-        { error: "doctorId dan patientPhone wajib diisi" },
-        { status: 400 }
-      );
+    if (!user) {
+      return fail("Harus login", 401);
     }
 
-    const data = await db
+    const url = new URL(request.url);
+
+    const parsed = querySchema.safeParse({
+      doctorId: url.searchParams.get("doctorId"),
+    });
+
+    if (!parsed.success) {
+      return fail("ID dokter tidak valid", 400);
+    }
+
+    const messages = await db
       .select()
       .from(chatMessages)
       .where(
         and(
-          eq(chatMessages.doctorId, doctorId),
-          eq(chatMessages.patientPhone, patientPhone)
+          eq(chatMessages.userId, user.id),
+          eq(
+            chatMessages.doctorId,
+            parsed.data.doctorId
+          )
         )
       )
       .orderBy(asc(chatMessages.createdAt));
 
-    return NextResponse.json(data);
+    return NextResponse.json(messages);
   } catch (error) {
-    console.error("Gagal mengambil chat:", error);
-
-    return NextResponse.json(
-      { error: "Gagal mengambil riwayat chat" },
-      { status: 500 }
-    );
+    return serverError(error);
   }
 }
 
-// POST kirim pesan
 export async function POST(request: Request) {
+  if (!validOrigin(request)) {
+    return fail("Origin tidak diizinkan", 403);
+  }
+
   try {
-    const body = await request.json();
+    const user = await getSessionUser();
 
-    if (
-      !body.doctorId ||
-      !body.patientName ||
-      !body.patientPhone ||
-      !body.message
-    ) {
-      return NextResponse.json(
-        { error: "Data dokter, pasien, nomor telepon, dan pesan wajib diisi" },
-        { status: 400 }
-      );
+    if (!user) {
+      return fail("Harus login", 401);
     }
 
-    const doctor = await db
-      .select()
+    const parsed = messageSchema.safeParse(
+      await request.json()
+    );
+
+    if (!parsed.success) {
+      return fail("Data pesan tidak valid", 400);
+    }
+
+    const data = parsed.data;
+
+    const [doctor] = await db
+      .select({
+        id: doctors.id,
+      })
       .from(doctors)
-      .where(eq(doctors.id, body.doctorId));
+      .where(eq(doctors.id, data.doctorId))
+      .limit(1);
 
-    if (doctor.length === 0) {
-      return NextResponse.json(
-        { error: "Dokter tidak ditemukan" },
-        { status: 404 }
-      );
+    if (!doctor) {
+      return fail("Dokter tidak ditemukan", 404);
     }
 
-    const newMessage = await db
+    const [newMessage] = await db
       .insert(chatMessages)
       .values({
-        doctorId: body.doctorId,
-        patientName: body.patientName,
-        patientPhone: body.patientPhone,
+        userId: user.id,
+        doctorId: data.doctorId,
+        patientName: data.patientName,
+        patientPhone: data.patientPhone,
         sender: "patient",
-        message: body.message,
+        message: data.message,
       })
       .returning();
 
-    return NextResponse.json(newMessage[0], { status: 201 });
-  } catch (error) {
-    console.error("Gagal mengirim chat:", error);
-
     return NextResponse.json(
-      { error: "Gagal mengirim pesan" },
-      { status: 500 }
+      newMessage,
+      { status: 201 }
     );
+  } catch (error) {
+    return serverError(error);
   }
 }

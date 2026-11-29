@@ -1,98 +1,150 @@
 import { NextResponse } from "next/server";
-import { db } from "../../../db";
-import { bookings } from "../../../db/schema/bookings";
-import { doctorSchedules } from "../../../db/schema/doctorSchedules";
-import { eq, and, ne } from "drizzle-orm";
+import { and, eq, ne } from "drizzle-orm";
+import { z } from "zod";
+
+import { db } from "@/db";
+import { bookings } from "@/db/schema/bookings";
+import { doctorSchedules } from "@/db/schema/doctorSchedules";
+
+import { getSessionUser } from "@/lib/server/auth";
+import { requireAdmin } from "@/lib/server/admin-guard";
+
+import {
+  fail,
+  serverError,
+  validOrigin,
+} from "@/lib/server/http";
+
+const bookingSchema = z.object({
+  doctorId: z.string().uuid(),
+
+  scheduleId: z.string().uuid(),
+
+  patientName: z
+    .string()
+    .trim()
+    .min(2)
+    .max(150),
+
+  patientPhone: z
+    .string()
+    .trim()
+    .regex(/^[+0-9() .-]{8,20}$/),
+
+  complaint: z
+    .string()
+    .trim()
+    .max(1000)
+    .nullable()
+    .optional(),
+});
 
 export async function GET() {
   try {
-    const data = await db.select().from(bookings);
+    const denied = await requireAdmin();
+
+    if (denied) {
+      return denied;
+    }
+
+    const data = await db
+      .select()
+      .from(bookings);
 
     return NextResponse.json(data);
   } catch (error) {
-    console.error("Gagal mengambil booking:", error);
-
-    return NextResponse.json(
-      { error: "Gagal mengambil data booking" },
-      { status: 500 }
-    );
+    return serverError(error);
   }
 }
 
 export async function POST(request: Request) {
-  try {
-    const body = await request.json();
+  if (!validOrigin(request)) {
+    return fail("Origin tidak diizinkan", 403);
+  }
 
-    if (
-      !body.doctorId ||
-      !body.scheduleId ||
-      !body.patientName ||
-      !body.patientPhone
-    ) {
-      return NextResponse.json(
-        { error: "Data dokter, jadwal, nama, dan nomor telepon wajib diisi" },
-        { status: 400 }
-      );
+  try {
+    const user = await getSessionUser();
+
+    if (!user) {
+      return fail("Silakan login terlebih dahulu", 401);
     }
 
-    // Cek apakah jadwal tersedia
-    const schedule = await db
+    const parsed = bookingSchema.safeParse(
+      await request.json()
+    );
+
+    if (!parsed.success) {
+      return fail("Data booking tidak valid", 400);
+    }
+
+    const data = parsed.data;
+
+    const [schedule] = await db
       .select()
       .from(doctorSchedules)
-      .where(eq(doctorSchedules.id, body.scheduleId));
+      .where(
+        eq(doctorSchedules.id, data.scheduleId)
+      )
+      .limit(1);
 
-    if (schedule.length === 0) {
-      return NextResponse.json(
-        { error: "Jadwal tidak ditemukan" },
-        { status: 404 }
-      );
+    if (!schedule) {
+      return fail("Jadwal tidak ditemukan", 404);
     }
 
-    if (!schedule[0].isAvailable || schedule[0].doctorId !== body.doctorId) {
-      return NextResponse.json(
-        { error: "Jadwal dokter tidak tersedia" },
-        { status: 400 }
-      );
+    if (
+      schedule.doctorId !== data.doctorId ||
+      !schedule.isAvailable
+    ) {
+      return fail("Jadwal dokter tidak tersedia", 400);
     }
 
-    // Cek apakah jadwal sudah dibooking
     const existingBooking = await db
-      .select()
+      .select({
+        id: bookings.id,
+      })
       .from(bookings)
       .where(
         and(
-          eq(bookings.scheduleId, body.scheduleId),
+          eq(bookings.scheduleId, data.scheduleId),
           ne(bookings.status, "cancelled")
         )
-      );
+      )
+      .limit(1);
 
     if (existingBooking.length > 0) {
-      return NextResponse.json(
-        { error: "Jadwal sudah dibooking" },
-        { status: 400 }
-      );
+      return fail("Jadwal sudah dibooking", 409);
     }
 
-    // Buat booking baru
-    const newBooking = await db
+    const [booking] = await db
       .insert(bookings)
       .values({
-        doctorId: body.doctorId,
-        scheduleId: body.scheduleId,
-        patientName: body.patientName,
-        patientPhone: body.patientPhone,
-        complaint: body.complaint || null,
+        userId: user.id,
+        doctorId: data.doctorId,
+        scheduleId: data.scheduleId,
+        patientName: data.patientName,
+        patientPhone: data.patientPhone,
+        complaint: data.complaint ?? null,
         status: "pending",
       })
       .returning();
 
-    return NextResponse.json(newBooking[0], { status: 201 });
-  } catch (error) {
-    console.error("Gagal membuat booking:", error);
-
     return NextResponse.json(
-      { error: "Gagal membuat booking" },
-      { status: 500 }
+      booking,
+      { status: 201 }
     );
+  } catch (error) {
+    const dbError = error as {
+      code?: string;
+      cause?: { code?: string };
+    };
+
+    if (
+      dbError.code === "23505" ||
+      dbError.cause?.code === "23505"
+    ) {
+      return fail("Jadwal sudah dibooking", 409);
+    }
+
+    return serverError(error);
   }
 }

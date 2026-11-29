@@ -1,13 +1,27 @@
+
 @import "./base/reset.css";
+
 @import "./layouts/login_wrapper.css";
+
 @import "./components/card.css";
 @import "./components/input.css";
 @import "./components/button.css";
 @import "./components/product_card.css";
 @import "./components/bottom_nav.css";
+
 @import "./pages/login.css";
-@import "./pages/toko_kesehatan.css";
 @import "./pages/home.css";
+@import "./pages/layanan.css";
+
+@import "./pages/kesehatan_kulit.css";
+@import "./pages/informasi_kulit.css";
+@import "./pages/kesehatan_hewan.css";
+@import "./pages/diet_gizi.css";
+
+@import "./pages/bmi.css";
+@import "./pages/asuransi.css";
+
+@import "./pages/toko_kesehatan.css";
 @import "./pages/profile.css";
 @import "./pages/riwayat.css";
 @import "./pages/pengaturan.css";

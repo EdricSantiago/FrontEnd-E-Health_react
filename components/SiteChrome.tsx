@@ -6,8 +6,15 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { api } from "@/lib/client/api";
 
 import Link from "next/link";
-import { usePathname, useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import {
+    usePathname,
+    useRouter,
+} from "next/navigation";
+
+import {
+    useEffect,
+    useState,
+} from "react";
 
 const MENU = [
     ["Beranda", "/"],
@@ -54,44 +61,59 @@ const FEATURE_ROUTES = [
     },
 ];
 
-export function SiteChrome({ children }: { children: React.ReactNode }) {
+type SessionResponse = {
+    user: {
+        id: string;
+        username: string;
+        role?: "admin" | "user";
+    } | null;
+};
+
+export function SiteChrome({
+    children,
+}: {
+    children: React.ReactNode;
+}) {
     const path = usePathname();
     const router = useRouter();
     
-    
-    const isLogin = path === "/auth/login";
+    const isLogin =
+    path === "/auth/login";
     
     const isAdminRoute =
     path === "/admin" ||
     path.startsWith("/admin/");
     
-    
     const showFeatureNav =
-    path === "/homecare" || path === "/offline-appointment";
+    path === "/homecare" ||
+    path === "/offline-appointment";
     
-    const [authorized, setAuthorized] = useState<boolean | null>(null);
-    
+    const [authorized, setAuthorized] =
+    useState<boolean | null>(null);
     
     useEffect(() => {
-        
         if (isAdminRoute) {
             return;
         }
         
         let cancelled = false;
         
-        api<{
-            user: {
-                id: string;
-                username: string;
-            } | null;
-        }>("/api/auth/me")
+        api<SessionResponse>("/api/auth/me")
         .then((result) => {
             if (cancelled) return;
             
-            const loggedIn = Boolean(result.user);
+            const loggedIn =
+            Boolean(result.user);
             
             setAuthorized(loggedIn);
+            
+            if (
+                result.user?.role === "admin" &&
+                !isLogin
+            ) {
+                router.replace("/admin");
+                return;
+            }
             
             if (!loggedIn && !isLogin) {
                 router.replace("/auth/login");
@@ -110,7 +132,12 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
         return () => {
             cancelled = true;
         };
-    }, [path, isLogin, isAdminRoute, router]);
+    }, [
+        path,
+        isLogin,
+        isAdminRoute,
+        router,
+    ]);
     
     async function logout() {
         try {
@@ -119,16 +146,21 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
             });
         } finally {
             setAuthorized(false);
-            window.location.replace("/auth/login");
+            
+            window.location.replace(
+                "/auth/login"
+            );
         }
     }
     
     const hasBottomNav =
     !CHAT_ROUTES.has(path) &&
-    (BOTTOM.has(path) ||
-    /^\/dokter\/[0-9a-f-]{36}$/i.test(path) ||
-    /^\/dokter\/[0-9a-f-]{36}\/jadwal$/i.test(path) ||
-    path === "/booking");
+    (
+        BOTTOM.has(path) ||
+        /^\/dokter\/[0-9a-f-]{36}$/i.test(path) ||
+        /^\/dokter\/[0-9a-f-]{36}\/jadwal$/i.test(path) ||
+        path === "/booking"
+    );
     
     
     if (isAdminRoute) {
@@ -137,64 +169,157 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     
     return (
         <FavoritesProvider>
-            {!isLogin && authorized === true && (
+        {!isLogin &&
+            authorized === true && (
                 <header className="hd-topnav">
-                    <div className="hd-topnav-inner">
-                        <Link href="/" className="hd-logo" aria-label="HeiDoc Beranda">
-                            <span className="hd-brand-symbol">✚</span> HeiDoc
-                            <span className="hd-logo-dot">.</span>
+                <div className="hd-topnav-inner">
+                <Link
+                href="/"
+                className="hd-logo"
+                aria-label="HeiDoc Beranda"
+                >
+                <span className="hd-brand-symbol">
+                ✚
+                </span>
+                
+                {" HeiDoc"}
+                
+                <span className="hd-logo-dot">
+                .
+                </span>
+                </Link>
+                
+                <nav
+                className="hd-nav-links"
+                aria-label="Navigasi utama"
+                >
+                {MENU.map(
+                    ([label, href]) => (
+                        <Link
+                        href={href}
+                        key={href}
+                        className={
+                            path === href ||
+                            (
+                                href !== "/" &&
+                                path.startsWith(
+                                    href + "/"
+                                )
+                            )
+                            ? "active"
+                            : ""
+                        }
+                        >
+                        {label}
                         </Link>
-
-                        <nav className="hd-nav-links" aria-label="Navigasi utama">
-                            {MENU.map(([label, href]) => (
-                                <Link
-                                    href={href}
-                                    key={href}
-                                    className={
-                                        path === href || (href !== "/" && path.startsWith(href + "/"))
-                                            ? "active"
-                                            : ""
-                                    }
-                                >
-                                    {label}
-                                </Link>
-                            ))}
-                        </nav>
-
-                        <div className="hd-topnav-actions">
-                            <Link
-                                href="/favorit"
-                                className={"hd-nav-favorites " + (path === "/favorit" ? "active" : "")}
-                                aria-label="Dokter favorit"
-                            >
-                                <span aria-hidden="true">♡</span>
-                                <span>Favorit</span>
-                            </Link>
-
-                            <button className="hd-login-btn" type="button" onClick={logout}>
-                                Keluar
-                            </button>
-                        </div>
-                    </div>
+                    )
+                )}
+                </nav>
+                
+                <div className="hd-topnav-actions">
+                
+                <ThemeToggle />
+                
+                <Link
+                href="/favorit"
+                className={
+                    "hd-nav-favorites " +
+                    (
+                        path === "/favorit"
+                        ? "active"
+                        : ""
+                    )
+                }
+                aria-label="Dokter favorit"
+                >
+                <span aria-hidden="true">
+                ♡
+                </span>
+                
+                <span>
+                Favorit
+                </span>
+                </Link>
+                
+                
+                <button
+                className="hd-login-btn"
+                type="button"
+                onClick={() =>
+                    void logout()
+                }
+                >
+                Keluar
+                </button>
+                </div>
+                </div>
                 </header>
             )}
-
-            {!isLogin && authorized !== true && (
-                <div className="hd-auth-loading" role="status">
+            
+            
+            {!isLogin &&
+                authorized !== true && (
+                    <div
+                    className="hd-auth-loading"
+                    role="status"
+                    >
                     Memeriksa sesi HeiDoc...
-                </div>
-            )}
-
-            <div
+                    </div>
+                )}
+                
+                
+                <div
                 style={{
-                    display: isLogin || authorized === true ? "contents" : "none",
+                    display:
+                    isLogin ||
+                    authorized === true
+                    ? "contents"
+                    : "none",
                 }}
-            >
-
-                {children}
-            </div>
-
-            {!isLogin && authorized === true && hasBottomNav && <BottomNav pathname={path} />}
-        </FavoritesProvider>
-    );
-}
+                >
+                
+                {showFeatureNav &&
+                    authorized === true && (
+                        <nav
+                        className="feature-nav"
+                        aria-label="Navigasi layanan kesehatan"
+                        >
+                        {FEATURE_ROUTES.map(
+                            (item) => (
+                                <Link
+                                key={item.href}
+                                href={item.href}
+                                className={
+                                    "feature-nav-item " +
+                                    (
+                                        path === item.href
+                                        ? "active"
+                                        : ""
+                                    )
+                                }
+                                >
+                                <span className="feature-nav-icon">
+                                {item.icon}
+                                </span>
+                                
+                                <span>
+                                {item.label}
+                                </span>
+                                </Link>
+                            )
+                        )}
+                        </nav>
+                    )}
+                    
+                    {children}
+                    </div>
+                    
+                    {!isLogin &&
+                        authorized === true &&
+                        hasBottomNav && (
+                            <BottomNav pathname={path} />
+                        )}
+                        </FavoritesProvider>
+                    );
+                }
+                
