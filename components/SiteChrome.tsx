@@ -10,14 +10,16 @@ import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
 const MENU = [
-  ["Beranda", "/"],
-  ["Kesehatan Kulit", "/layanan/kulit"],
-  ["Kesehatan Hewan", "/layanan/hewan"],
-  ["Dokter", "/dokter"],
-  ["Toko", "/toko"],
-  ["Asuransi", "/layanan/asuransi"],
-  ["Diet & Gizi", "/layanan/gizi"],
-  ["BMI", "/layanan/bmi"],
+    ["Beranda", "/"],
+    ["Kesehatan Kulit", "/layanan/kulit"],
+    ["Kesehatan Hewan", "/layanan/hewan"],
+    ["Dokter", "/dokter"],
+    ["Homecare", "/homecare"],
+    ["Janji Offline", "/offline-appointment"],
+    ["Toko", "/toko"],
+    ["Asuransi", "/layanan/asuransi"],
+    ["Diet & Gizi", "/layanan/gizi"],
+    ["BMI", "/layanan/bmi"],
 ] as const;
 
 const BOTTOM = new Set([
@@ -39,55 +41,36 @@ const CHAT_ROUTES = new Set([
   "/layanan/gizi/chat",
 ]);
 
-const FEATURE_ROUTES = [
-  {
-    label: "Homecare",
-    href: "/homecare",
-    icon: "🏠",
-  },
-  {
-    label: "Janji Temu Offline",
-    href: "/offline-appointment",
-    icon: "🏥",
-  },
-];
+export function SiteChrome({ children }: { children: React.ReactNode }) {
+    const path = usePathname();
+    const router = useRouter();
+    const isLogin = path === "/auth/login";
 
-export function SiteChrome({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
-  const path = usePathname();
-  const router = useRouter();
-  const isLogin = path === "/auth/login";
+    const showFeatureNav =
+        path === "/homecare" || path === "/offline-appointment";
 
-  const showFeatureNav =
-    path === "/homecare" ||
-    path === "/offline-appointment";
+    const [authorized, setAuthorized] = useState<boolean | null>(null);
 
-  const [authorized, setAuthorized] =
-    useState<boolean | null>(null);
+    useEffect(() => {
+        let cancelled = false;
 
-  useEffect(() => {
-    let cancelled = false;
+        api<{
+            user: {
+                id: string;
+                username: string;
+            } | null;
+        }>("/api/auth/me")
+            .then(result => {
+                if (cancelled) return;
 
-    api<{
-      user: {
-        id: string;
-        username: string;
-      } | null;
-    }>("/api/auth/me")
-      .then((result) => {
-        if (cancelled) return;
+                setAuthorized(Boolean(result.user));
 
-        setAuthorized(Boolean(result.user));
-
-        if (!result.user && !isLogin) {
-          router.replace("/auth/login");
-        }
-      })
-      .catch(() => {
-        if (cancelled) return;
+                if (!result.user && !isLogin) {
+                    router.replace("/auth/login");
+                }
+            })
+            .catch(() => {
+                if (cancelled) return;
 
         setAuthorized(false);
 
@@ -129,54 +112,8 @@ export function SiteChrome({
               className="hd-logo"
               aria-label="HeiDoc Beranda"
             >
-              <span className="hd-brand-symbol">✚</span>
-              {" HeiDoc"}
-              <span className="hd-logo-dot">.</span>
-            </Link>
 
-            <nav
-              className="hd-nav-links"
-              aria-label="Navigasi utama"
-            >
-              {MENU.map(([label, href]) => (
-                <Link
-                  href={href}
-                  key={href}
-                  className={
-                    path === href ||
-                    (href !== "/" &&
-                      path.startsWith(href + "/"))
-                      ? "active"
-                      : ""
-                  }
-                >
-                  {label}
-                </Link>
-              ))}
-            </nav>
-
-            <div className="hd-topnav-actions">
-              <ThemeToggle />
-
-              <Link
-                href="/favorit"
-                className={
-                  "hd-nav-favorites " +
-                  (path === "/favorit" ? "active" : "")
-                }
-                aria-label="Dokter favorit"
-              >
-                <span aria-hidden="true">♡</span>
-                <span>Favorit</span>
-              </Link>
-
-              <button
-                className="hd-login-btn"
-                type="button"
-                onClick={logout}
-              >
-                Keluar
-              </button>
+                {children}
             </div>
           </div>
         </header>
