@@ -2,7 +2,9 @@
 
 import { BottomNav } from "@/components/BottomNav";
 import { FavoritesProvider } from "@/components/FavoritesProvider";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import { api } from "@/lib/client/api";
+
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
@@ -12,8 +14,6 @@ const MENU = [
     ["Kesehatan Kulit", "/layanan/kulit"],
     ["Kesehatan Hewan", "/layanan/hewan"],
     ["Dokter", "/dokter"],
-    ["Homecare", "/homecare"],
-    ["Janji Offline", "/offline-appointment"],
     ["Toko", "/toko"],
     ["Asuransi", "/layanan/asuransi"],
     ["Diet & Gizi", "/layanan/gizi"],
@@ -33,51 +33,83 @@ const BOTTOM = new Set([
     "/offline-appointment",
 ]);
 
-const CHAT_ROUTES = new Set(["/chat", "/layanan/hewan/chat", "/layanan/gizi/chat"]);
+const CHAT_ROUTES = new Set([
+    "/chat",
+    "/layanan/hewan/chat",
+    "/layanan/gizi/chat",
+]);
+
+const FEATURE_ROUTES = [
+    {
+        label: "Homecare",
+        href: "/homecare",
+        icon: "🏠",
+    },
+    {
+        label: "Janji Temu Offline",
+        href: "/offline-appointment",
+        icon: "🏥",
+    },
+];
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
     const path = usePathname();
     const router = useRouter();
+    
+    
     const isLogin = path === "/auth/login";
-
+    
+    const isAdminRoute =
+    path === "/admin" ||
+    path.startsWith("/admin/");
+    
+    
     const showFeatureNav =
-        path === "/homecare" || path === "/offline-appointment";
-
+    path === "/homecare" || path === "/offline-appointment";
+    
     const [authorized, setAuthorized] = useState<boolean | null>(null);
-
+    
+    
     useEffect(() => {
+        
+        if (isAdminRoute) {
+            return;
+        }
+        
         let cancelled = false;
-
+        
         api<{
             user: {
                 id: string;
                 username: string;
             } | null;
         }>("/api/auth/me")
-            .then(result => {
-                if (cancelled) return;
-
-                setAuthorized(Boolean(result.user));
-
-                if (!result.user && !isLogin) {
-                    router.replace("/auth/login");
-                }
-            })
-            .catch(() => {
-                if (cancelled) return;
-
-                setAuthorized(false);
-
-                if (!isLogin) {
-                    router.replace("/auth/login");
-                }
-            });
-
+        .then((result) => {
+            if (cancelled) return;
+            
+            const loggedIn = Boolean(result.user);
+            
+            setAuthorized(loggedIn);
+            
+            if (!loggedIn && !isLogin) {
+                router.replace("/auth/login");
+            }
+        })
+        .catch(() => {
+            if (cancelled) return;
+            
+            setAuthorized(false);
+            
+            if (!isLogin) {
+                router.replace("/auth/login");
+            }
+        });
+        
         return () => {
             cancelled = true;
         };
-    }, [path, isLogin, router]);
-
+    }, [path, isLogin, isAdminRoute, router]);
+    
     async function logout() {
         try {
             await api("/api/auth/logout", {
@@ -88,14 +120,19 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
             window.location.replace("/auth/login");
         }
     }
-
+    
     const hasBottomNav =
-        !CHAT_ROUTES.has(path) &&
-        (BOTTOM.has(path) ||
-            /^\/dokter\/[0-9a-f-]{36}$/i.test(path) ||
-            /^\/dokter\/[0-9a-f-]{36}\/jadwal$/i.test(path) ||
-            path === "/booking");
-
+    !CHAT_ROUTES.has(path) &&
+    (BOTTOM.has(path) ||
+    /^\/dokter\/[0-9a-f-]{36}$/i.test(path) ||
+    /^\/dokter\/[0-9a-f-]{36}\/jadwal$/i.test(path) ||
+    path === "/booking");
+    
+    
+    if (isAdminRoute) {
+        return <>{children}</>;
+    }
+    
     return (
         <FavoritesProvider>
             {!isLogin && authorized === true && (
@@ -151,6 +188,7 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
                     display: isLogin || authorized === true ? "contents" : "none",
                 }}
             >
+
                 {children}
             </div>
 
