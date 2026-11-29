@@ -135,101 +135,64 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     
     return (
         <FavoritesProvider>
-        
-        {!isLogin && authorized === true && (
-            <header className="hd-topnav">
-            <div className="hd-topnav-inner">
-            
-            <Link href="/" className="hd-logo" aria-label="HeiDoc Beranda">
-            <span className="hd-brand-symbol">✚</span>
-            
-            {" HeiDoc"}
-            
-            <span className="hd-logo-dot">.</span>
-            </Link>
-            
-            <nav className="hd-nav-links" aria-label="Navigasi utama">
-            {MENU.map(([label, href]) => (
-                <Link
-                href={href}
-                key={href}
-                className={
-                    path === href ||
-                    (href !== "/" && path.startsWith(href + "/"))
-                    ? "active"
-                    : ""
-                }
-                >
-                {label}
-                </Link>
-            ))}
-            </nav>
-            
-            
-            <div className="hd-topnav-actions">
-            
-            <ThemeToggle />
-            
-            
-            <Link
-            href="/favorit"
-            className={
-                "hd-nav-favorites " + (path === "/favorit" ? "active" : "")
-            }
-            aria-label="Dokter favorit"
+            {!isLogin && authorized === true && (
+                <header className="hd-topnav">
+                    <div className="hd-topnav-inner">
+                        <Link href="/" className="hd-logo" aria-label="HeiDoc Beranda">
+                            <span className="hd-brand-symbol">✚</span> HeiDoc
+                            <span className="hd-logo-dot">.</span>
+                        </Link>
+
+                        <nav className="hd-nav-links" aria-label="Navigasi utama">
+                            {MENU.map(([label, href]) => (
+                                <Link
+                                    href={href}
+                                    key={href}
+                                    className={
+                                        path === href || (href !== "/" && path.startsWith(href + "/"))
+                                            ? "active"
+                                            : ""
+                                    }
+                                >
+                                    {label}
+                                </Link>
+                            ))}
+                        </nav>
+
+                        <div className="hd-topnav-actions">
+                            <Link
+                                href="/favorit"
+                                className={"hd-nav-favorites " + (path === "/favorit" ? "active" : "")}
+                                aria-label="Dokter favorit"
+                            >
+                                <span aria-hidden="true">♡</span>
+                                <span>Favorit</span>
+                            </Link>
+
+                            <button className="hd-login-btn" type="button" onClick={logout}>
+                                Keluar
+                            </button>
+                        </div>
+                    </div>
+                </header>
+            )}
+
+            {!isLogin && authorized !== true && (
+                <div className="hd-auth-loading" role="status">
+                    Memeriksa sesi HeiDoc...
+                </div>
+            )}
+
+            <div
+                style={{
+                    display: isLogin || authorized === true ? "contents" : "none",
+                }}
             >
-            <span aria-hidden="true">♡</span>
-            
-            <span>Favorit</span>
-            </Link>
-            
-            
-            <button className="hd-login-btn" type="button" onClick={logout}>
-            Keluar
-            </button>
+
+                {children}
             </div>
-            </div>
-            </header>
-        )}
-        
-        
-        {!isLogin && authorized !== true && (
-            <div className="hd-auth-loading" role="status">
-            Memeriksa sesi HeiDoc...
-            </div>
-        )}
-        
-        
-        <div
-        style={{
-            display: isLogin || authorized === true ? "contents" : "none",
-        }}
-        >
-        
-        {showFeatureNav && authorized === true && (
-            <nav className="feature-nav" aria-label="Navigasi layanan">
-            {FEATURE_ROUTES.map((item) => (
-                <Link
-                href={item.href}
-                key={item.href}
-                className={`feature-nav-item ${
-                    path === item.href ? "active" : ""
-                }`}
-                >
-                <span className="feature-nav-icon">{item.icon}</span>
-                
-                <span>{item.label}</span>
-                </Link>
-            ))}
-            </nav>
-        )}
-        
-        {children}
-        </div>
-        
-        {!isLogin && authorized === true && hasBottomNav && (
-            <BottomNav pathname={path} />
-        )}
+
+            {!isLogin && authorized === true && hasBottomNav && <BottomNav pathname={path} />}
         </FavoritesProvider>
     );
 }
