@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@import url("../styles/main.css");
+@import url("../styles/pages/refresh.css");
 
 :root {
   --background: #ffffff;
