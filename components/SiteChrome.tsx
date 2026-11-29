@@ -14,6 +14,8 @@ const MENU = [
     ["Kesehatan Kulit", "/layanan/kulit"],
     ["Kesehatan Hewan", "/layanan/hewan"],
     ["Dokter", "/dokter"],
+    ["Homecare", "/homecare"],
+    ["Janji Offline", "/offline-appointment"],
     ["Toko", "/toko"],
     ["Asuransi", "/layanan/asuransi"],
     ["Diet & Gizi", "/layanan/gizi"],
