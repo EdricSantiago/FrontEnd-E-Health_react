@@ -1,8 +1,12 @@
 "use client";
+
+import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { api, rupiah } from "@/lib/client/api";
 import type { Product } from "@/lib/types";
+
 type Cart = Record<number, number>;
+
 export default function TokoPage() {
   const [products, setProducts] = useState<Product[]>([]);
   const [category, setCategory] = useState("semua");
@@ -12,53 +16,108 @@ export default function TokoPage() {
   const [busy, setBusy] = useState(false);
   const [done, setDone] = useState("");
   const [error, setError] = useState("");
+
   useEffect(() => {
     api<{ products: Product[] }>("/api/products")
-      .then((x) => setProducts(x.products))
-      .catch((e) => setError(e.message));
+      .then((result) => {
+        setProducts(result.products);
+      })
+      .catch((err) => {
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Gagal memuat produk"
+        );
+      });
   }, []);
+
   const shown = useMemo(
     () =>
       products.filter(
-        (x) =>
-          (category === "semua" || x.category === category) &&
-          x.name.toLowerCase().includes(query.toLowerCase()),
+        (product) =>
+          (category === "semua" ||
+            product.category === category) &&
+          product.name
+            .toLowerCase()
+            .includes(query.toLowerCase())
       ),
-    [products, category, query],
+    [products, category, query]
   );
+
   const items = products
-    .filter((p) => cart[p.id] > 0)
-    .map((p) => ({ ...p, quantity: cart[p.id] }));
-  const total = items.reduce((n, p) => n + p.price * p.quantity, 0);
-  const count = items.reduce((n, p) => n + p.quantity, 0);
+    .filter((product) => cart[product.id] > 0)
+    .map((product) => ({
+      ...product,
+      quantity: cart[product.id],
+    }));
+
+  const total = items.reduce(
+    (sum, product) =>
+      sum + product.price * product.quantity,
+    0
+  );
+
+  const count = items.reduce(
+    (sum, product) => sum + product.quantity,
+    0
+  );
+
   function change(id: number, delta: number) {
     setCart((old) => {
-      const next = { ...old, [id]: Math.max(0, (old[id] || 0) + delta) };
-      if (!next[id]) delete next[id];
+      const next = {
+        ...old,
+        [id]: Math.max(0, (old[id] || 0) + delta),
+      };
+
+      if (!next[id]) {
+        delete next[id];
+      }
+
       return next;
     });
   }
+
   async function checkout() {
+    if (busy || items.length === 0) return;
+
     setError("");
     setBusy(true);
+
     try {
-      const r = await api<{ order: { id: string } }>("/api/orders", {
+      const result = await api<{
+        order: {
+          id: string;
+        };
+      }>("/api/orders", {
         method: "POST",
         body: JSON.stringify({
-          items: items.map((p) => ({ productId: p.id, quantity: p.quantity })),
+          items: items.map((product) => ({
+            productId: product.id,
+            quantity: product.quantity,
+          })),
         }),
       });
-      setDone(r.order.id);
+
+      setDone(result.order.id);
       setCart({});
-    } catch (e) {
-      setError(e instanceof Error ? e.message : "Gagal checkout");
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Gagal checkout"
+      );
     } finally {
       setBusy(false);
     }
   }
+
   return (
     <main className="hd-main">
-      <h1 className="page-title">Toko Kesehatan</h1>
+      <h1 className="page-title">
+        Toko Kesehatan
+      </h1>
+
+
       <div className="category-filter">
         {[
           ["semua", "Semua"],
@@ -69,19 +128,25 @@ export default function TokoPage() {
           <button
             type="button"
             key={key}
-            className={"category-btn " + (category === key ? "active" : "")}
+            className={
+              "category-btn " +
+              (category === key ? "active" : "")
+            }
             onClick={() => setCategory(key)}
           >
             {title}
           </button>
         ))}
       </div>
+
       <input
         aria-label="Cari produk"
         type="search"
         placeholder="Cari produk kesehatan..."
         value={query}
-        onChange={(e) => setQuery(e.target.value)}
+        onChange={(event) =>
+          setQuery(event.target.value)
+        }
         style={{
           padding: 12,
           margin: "12px 0",
@@ -91,31 +156,60 @@ export default function TokoPage() {
           border: "1px solid #ddd",
         }}
       />
+
       {error && (
         <p role="alert" className="hd-auth-feedback">
           {error}
         </p>
       )}
+
       <div className="product-list">
-        {shown.map((p) => (
-          <div className="product-card" key={p.id}>
+        {shown.map((product) => (
+          <div
+            className="product-card"
+            key={product.id}
+          >
             <div className="product-image">
-              <img src={p.imageUrl} alt={p.name} loading="lazy" />
+              <img
+                src={product.imageUrl}
+                alt={product.name}
+                loading="lazy"
+              />
             </div>
+
             <div className="product-info">
-              <p className="product-name">{p.name}</p>
-              <p className="product-subtitle">{p.unit}</p>
+              <p className="product-name">
+                {product.name}
+              </p>
+
+              <p className="product-subtitle">
+                {product.unit}
+              </p>
+
               <div className="product-price-row">
-                <span className="product-price">{rupiah(p.price)}</span>
-                {p.oldPrice && <span className="product-discount">Promo</span>}
+                <span className="product-price">
+                  {rupiah(product.price)}
+                </span>
+
+                {product.oldPrice && (
+                  <span className="product-discount">
+                    Promo
+                  </span>
+                )}
               </div>
-              {p.oldPrice && (
-                <span className="product-old-price">{rupiah(p.oldPrice)}</span>
+
+              {product.oldPrice && (
+                <span className="product-old-price">
+                  {rupiah(product.oldPrice)}
+                </span>
               )}
+
               <button
                 type="button"
                 className="btn-add"
-                onClick={() => change(p.id, 1)}
+                onClick={() =>
+                  change(product.id, 1)
+                }
               >
                 Tambah +
               </button>
@@ -123,6 +217,8 @@ export default function TokoPage() {
           </div>
         ))}
       </div>
+
+
       <button
         type="button"
         className="cart-fab"
@@ -133,36 +229,61 @@ export default function TokoPage() {
         aria-label="Buka keranjang"
       >
         🛒 Keranjang{" "}
-        <span className="cart-count" hidden={!count}>
+
+        <span
+          className="cart-count"
+          hidden={!count}
+        >
           {count}
         </span>
       </button>
+
+
       {open && (
         <>
           <div
             className="cart-overlay open"
             onClick={() => setOpen(false)}
-          ></div>
+          />
+
           <aside className="cart-panel open">
             <div className="cart-head">
               <h2>Keranjang</h2>
+
               <button
                 type="button"
                 className="cart-close"
                 onClick={() => setOpen(false)}
+                aria-label="Tutup keranjang"
               >
                 ✕
               </button>
             </div>
+
             {done ? (
               <div className="cart-done">
-                <div className="cart-done-icon">✓</div>
+                <div className="cart-done-icon">
+                  ✓
+                </div>
+
                 <h3>Pesanan demo dicatat</h3>
-                <p>Kode: {done.slice(0, 8).toUpperCase()}</p>
-                <p>Belum ada pembayaran nyata.</p>
-                <a href="/riwayat" className="cart-checkout">
+
+                <p>
+                  Kode:{" "}
+                  {done.slice(0, 8).toUpperCase()}
+                </p>
+
+                <p>
+                  Belum ada pembayaran nyata.
+                </p>
+
+                <Link
+                  href="/auth/riwayat"
+                  className="cart-checkout"
+                >
                   Lihat Riwayat
-                </a>
+                </Link>
+
                 <button
                   type="button"
                   className="cart-link"
@@ -177,27 +298,59 @@ export default function TokoPage() {
             ) : (
               <>
                 <div id="cart-view">
-                  {!items.length && (
-                    <p className="cart-empty">Keranjang masih kosong.</p>
+                  {items.length === 0 && (
+                    <p className="cart-empty">
+                      Keranjang masih kosong.
+                    </p>
                   )}
+
                   <ul className="cart-list">
-                    {items.map((p) => (
-                      <li className="cart-item" key={p.id}>
+                    {items.map((product) => (
+                      <li
+                        className="cart-item"
+                        key={product.id}
+                      >
                         <div className="cart-item-info">
-                          <p className="cart-item-name">{p.name}</p>
+                          <p className="cart-item-name">
+                            {product.name}
+                          </p>
+
                           <p className="cart-item-price">
-                            {rupiah(p.price * p.quantity)}
+                            {rupiah(
+                              product.price *
+                                product.quantity
+                            )}
                           </p>
                         </div>
+
                         <div className="cart-qty">
                           <button
                             type="button"
-                            onClick={() => change(p.id, -1)}
+                            onClick={() =>
+                              change(product.id, -1)
+                            }
+                            aria-label={
+                              "Kurangi " +
+                              product.name
+                            }
                           >
                             −
                           </button>
-                          <span>{p.quantity}</span>
-                          <button type="button" onClick={() => change(p.id, 1)}>
+
+                          <span>
+                            {product.quantity}
+                          </span>
+
+                          <button
+                            type="button"
+                            onClick={() =>
+                              change(product.id, 1)
+                            }
+                            aria-label={
+                              "Tambah " +
+                              product.name
+                            }
+                          >
                             +
                           </button>
                         </div>
@@ -205,19 +358,26 @@ export default function TokoPage() {
                     ))}
                   </ul>
                 </div>
+
                 {items.length > 0 && (
                   <div className="cart-foot">
                     <div className="cart-total">
                       <span>Total</span>
-                      <strong>{rupiah(total)}</strong>
+
+                      <strong>
+                        {rupiah(total)}
+                      </strong>
                     </div>
+
                     <button
                       className="cart-checkout"
                       disabled={busy}
                       type="button"
                       onClick={checkout}
                     >
-                      {busy ? "Menyimpan..." : "Checkout Demo"}
+                      {busy
+                        ? "Menyimpan..."
+                        : "Checkout Demo"}
                     </button>
                   </div>
                 )}

@@ -1,4 +1,3 @@
-
 import { NextResponse } from "next/server";
 
 import { clearSession } from "@/lib/server/auth";
