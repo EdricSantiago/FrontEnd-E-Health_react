@@ -342,4 +342,3 @@
         grid-template-columns: 1fr;
     }
 }
-'@ | Set-Content -Path "styles/pages/asuransi.css" -Encoding UTF8
