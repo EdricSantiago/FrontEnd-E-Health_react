@@ -12,6 +12,8 @@ const MENU = [
     ["Kesehatan Kulit", "/layanan/kulit"],
     ["Kesehatan Hewan", "/layanan/hewan"],
     ["Dokter", "/dokter"],
+    ["Homecare", "/homecare"],
+    ["Janji Offline", "/offline-appointment"],
     ["Toko", "/toko"],
     ["Asuransi", "/layanan/asuransi"],
     ["Diet & Gizi", "/layanan/gizi"],
@@ -32,11 +34,6 @@ const BOTTOM = new Set([
 ]);
 
 const CHAT_ROUTES = new Set(["/chat", "/layanan/hewan/chat", "/layanan/gizi/chat"]);
-
-const FEATURE_ROUTES = [
-    { label: "Homecare", href: "/homecare", icon: "🏠" },
-    { label: "Janji Temu Offline", href: "/offline-appointment", icon: "🏥" },
-];
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
     const path = usePathname();
@@ -154,22 +151,6 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
                     display: isLogin || authorized === true ? "contents" : "none",
                 }}
             >
-                {showFeatureNav && authorized === true && (
-                    <nav className="feature-nav">
-                        {FEATURE_ROUTES.map(item => (
-                            <Link
-                                href={item.href}
-                                key={item.href}
-                                className={`feature-nav-item ${
-                                    path === item.href ? "active" : ""
-                                }`}
-                            >
-                                <span className="feature-nav-icon">{item.icon}</span>
-                                <span>{item.label}</span>
-                            </Link>
-                        ))}
-                    </nav>
-                )}
 
                 {children}
             </div>
