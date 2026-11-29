@@ -151,7 +151,6 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
                     display: isLogin || authorized === true ? "contents" : "none",
                 }}
             >
-
                 {children}
             </div>
 
