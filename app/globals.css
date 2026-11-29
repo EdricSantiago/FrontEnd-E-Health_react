@@ -26,3 +26,54 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* NAVBAR HOMECARE & JANJI OFFLINE */
+.feature-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 20px;
+    background: #ffffff;
+    border-bottom: 1px solid #e8eef5;
+}
+
+.feature-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 18px;
+    border-radius: 12px;
+    background: #f4f8fc;
+    color: #456784;
+    text-decoration: none;
+    font-size: 13px;
+    font-weight: 600;
+    transition: 0.2s ease;
+}
+
+.feature-nav-item:hover {
+    background: #e4f2ff;
+    color: #1675c5;
+}
+
+.feature-nav-item.active {
+    background: #e1f1ff;
+    color: #1478c8;
+}
+
+.feature-nav-icon {
+    font-size: 17px;
+}
+
+@media (max-width: 600px) {
+    .feature-nav {
+        padding: 12px;
+        gap: 8px;
+    }
+
+    .feature-nav-item {
+        padding: 9px 12px;
+        font-size: 12px;
+    }
+}
