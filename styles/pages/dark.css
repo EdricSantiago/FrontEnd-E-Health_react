@@ -1,0 +1,153 @@
+html.dark {
+    color-scheme: dark;
+    
+    --background: #0b1220;
+    --foreground: #edf3fc;
+    
+    --primary: #f04478;
+    --primary-hover: #ff6493;
+    --brand-blue: #83b2ff;
+    
+    --text-dark: #edf3fc;
+    --text-muted: #a2b3ca;
+    --bg-page: #0b1220;
+    --bg-card: #18263a;
+    --border-color: #34455d;
+    
+    --hd-shadow: 0 16px 42px -24px rgba(0, 0, 0, 0.8);
+}
+
+html.dark body {
+    background: linear-gradient(180deg,
+    #0b1220 0%,
+    #111c30 100%) !important;
+    color: #edf3fc;
+}
+
+html.dark :is(.hd-topnav,
+.bottom-nav,
+.hd-svc,
+.hd-doc-card,
+.product-card,
+.profile-card-user,
+.login-card,
+.settings-row,
+.bk-kartu,
+.cart-panel,
+.hd-chat-header,
+.hd-chat-composer) {
+    background: #18263a !important;
+    border-color: #34455d !important;
+    color: #edf3fc;
+}
+
+html.dark .hd-refresh-home .hd-hero {
+    background: linear-gradient(125deg,
+    #20273e,
+    #14243b) !important;
+    border-color: #34455d;
+}
+
+html.dark :is(.page-title,
+.hd-section-head h2,
+.hd-refresh-home h1,
+.product-name,
+.settings-label,
+.hd-doc-card h3) {
+    color: #f1f5f9 !important;
+}
+
+html.dark :is(.hd-hero-greeting,
+.hd-hero-sub,
+.hd-hero-highlights,
+.hd-nav-links a,
+.hd-doc-card p) {
+    color: #b4c2d6;
+}
+
+html.dark .hd-nav-links a.active,
+html.dark .hd-nav-links a:hover {
+    background: #37243d;
+    color: #ff7ba6;
+}
+
+html.dark .hd-refresh-home .hd-search-bar {
+    background: #18263a !important;
+    border-color: #34455d;
+}
+
+html.dark :is(input, select, textarea) {
+    background-color: #101c2e !important;
+    color: #edf3fc !important;
+    border-color: #40516b !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+    color: #9babbe;
+    opacity: 1;
+}
+
+html.dark :is(.hd-quick-links a,
+.hd-nav-favorites,
+.hd-chat-prompts button) {
+    background: #24334a !important;
+    color: #cfdbed;
+    border-color: #40516b;
+}
+
+html.dark .hd-chat-shell {
+    background: #101b2d;
+    border-color: #34455d;
+}
+
+html.dark .hd-chat-bubble-system {
+    background: #24334a;
+    color: #edf3fc;
+    border-color: #40516b;
+}
+
+html.dark .login-wrapper {
+    background: #0b1220;
+}
+
+html.dark .login-card {
+    background: #18263a !important;
+}
+
+html.dark .form-group input {
+    background: #101c2e !important;
+}
+
+html.dark .bottom-nav .nav-item {
+    color: #a9bad1;
+}
+
+html.dark .bottom-nav .nav-item.active {
+    color: #ff6b9a;
+}
+
+.hd-theme-toggle {
+    width: 40px;
+    height: 40px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: #ffffff;
+    color: #294663;
+    border: 1px solid #e5eaf4;
+    border-radius: 12px;
+    cursor: pointer;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.hd-theme-toggle:hover {
+    border-color: #f3a9c0;
+}
+
+html.dark .hd-theme-toggle {
+    background: #24334a;
+    color: #f8d66d;
+    border-color: #40516b;
+}
