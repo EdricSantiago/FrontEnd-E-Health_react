@@ -1,15 +1,20 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
+
+const subscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
 export function ThemeToggle() {
     const { resolvedTheme, setTheme } = useTheme();
-    const [mounted, setMounted] = useState(false);
     
-    useEffect(() => {
-        setMounted(true);
-    }, []);
+    const mounted = useSyncExternalStore(
+        subscribe,
+        getClientSnapshot,
+        getServerSnapshot
+    );
     
     if (!mounted) {
         return (
@@ -30,9 +35,19 @@ export function ThemeToggle() {
         <button
         type="button"
         className="hd-theme-toggle"
-        onClick={() => setTheme(isDark ? "light" : "dark")}
-        title={isDark ? "Aktifkan Light Mode" : "Aktifkan Dark Mode"}
-        aria-label={isDark ? "Aktifkan Light Mode" : "Aktifkan Dark Mode"}
+        onClick={() =>
+            setTheme(isDark ? "light" : "dark")
+        }
+        title={
+            isDark
+            ? "Aktifkan Light Mode"
+            : "Aktifkan Dark Mode"
+        }
+        aria-label={
+            isDark
+            ? "Aktifkan Light Mode"
+            : "Aktifkan Dark Mode"
+        }
         >
         {isDark ? "☀️" : "🌙"}
         </button>

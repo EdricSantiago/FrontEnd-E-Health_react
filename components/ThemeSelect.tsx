@@ -1,25 +1,35 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import { useTheme } from "next-themes";
-import { useEffect, useState } from "react";
+
+const subscribe = () => () => {};
+const getClientSnapshot = () => true;
+const getServerSnapshot = () => false;
 
 export function ThemeSelect() {
     const { theme, setTheme } = useTheme();
-    const [mounted, setMounted] = useState(false);
     
-    useEffect(() => {
-        setMounted(true);
-    }, []);
+    const mounted = useSyncExternalStore(
+        subscribe,
+        getClientSnapshot,
+        getServerSnapshot
+    );
     
     return (
         <label className="settings-row">
         <span className="settings-icon">🎨</span>
-        <span className="settings-label">Tema Tampilan</span>
+        
+        <span className="settings-label">
+        Tema Tampilan
+        </span>
         
         <select
         value={mounted ? (theme ?? "light") : "light"}
         disabled={!mounted}
-        onChange={(e) => setTheme(e.target.value)}
+        onChange={(event) =>
+            setTheme(event.target.value)
+        }
         aria-label="Pilih tema HeiDoc"
         >
         <option value="light">Light</option>

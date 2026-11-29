@@ -1,112 +1,184 @@
 import { NextResponse } from "next/server";
-import { db } from "../../../../db";
-import { bookings } from "../../../../db/schema/bookings";
-import { eq } from "drizzle-orm";
+import { and, eq, inArray } from "drizzle-orm";
+import { z } from "zod";
 
-type Params = {
-  params: Promise<{ id: string }>;
+import { db } from "@/db";
+import { bookings } from "@/db/schema/bookings";
+
+import { getSessionUser } from "@/lib/server/auth";
+import { isAdminLoggedIn } from "@/lib/server/admin-auth";
+import { requireAdmin } from "@/lib/server/admin-guard";
+
+import {
+  fail,
+  serverError,
+  validOrigin,
+} from "@/lib/server/http";
+
+type Context = {
+  params: Promise<{
+    id: string;
+  }>;
 };
 
-// GET detail booking
-export async function GET(request: Request, { params }: Params) {
+const uuidSchema = z.string().uuid();
+
+const updateStatusSchema = z.object({
+  status: z.enum([
+    "pending",
+    "confirmed",
+    "completed",
+    "cancelled",
+  ]),
+});
+
+export async function GET(
+  request: Request,
+  { params }: Context
+) {
   try {
     const { id } = await params;
 
-    const data = await db
+    if (!uuidSchema.safeParse(id).success) {
+      return fail("ID booking tidak valid", 400);
+    }
+
+    const isAdmin = await isAdminLoggedIn();
+
+    const user = isAdmin
+      ? null
+      : await getSessionUser();
+
+    if (!isAdmin && !user) {
+      return fail("Harus login", 401);
+    }
+
+    const condition = isAdmin
+      ? eq(bookings.id, id)
+      : and(
+          eq(bookings.id, id),
+          eq(bookings.userId, user!.id)
+        );
+
+    const [booking] = await db
       .select()
       .from(bookings)
-      .where(eq(bookings.id, id));
+      .where(condition)
+      .limit(1);
 
-    if (data.length === 0) {
-      return NextResponse.json(
-        { error: "Booking tidak ditemukan" },
-        { status: 404 }
-      );
+    if (!booking) {
+      return fail("Booking tidak ditemukan", 404);
     }
 
-    return NextResponse.json(data[0]);
+    return NextResponse.json(booking);
   } catch (error) {
-    console.error("Gagal mengambil detail booking:", error);
-
-    return NextResponse.json(
-      { error: "Gagal mengambil detail booking" },
-      { status: 500 }
-    );
+    return serverError(error);
   }
 }
 
-// PUT update status booking
-export async function PUT(request: Request, { params }: Params) {
+export async function PUT(
+  request: Request,
+  { params }: Context
+) {
   try {
-    const { id } = await params;
-    const body = await request.json();
+    const denied = await requireAdmin(request);
 
-    const allowedStatuses = [
-      "pending",
-      "confirmed",
-      "completed",
-      "cancelled",
-    ];
-
-    if (!allowedStatuses.includes(body.status)) {
-      return NextResponse.json(
-        { error: "Status booking tidak valid" },
-        { status: 400 }
-      );
+    if (denied) {
+      return denied;
     }
 
-    const updated = await db
+    const { id } = await params;
+
+    if (!uuidSchema.safeParse(id).success) {
+      return fail("ID booking tidak valid", 400);
+    }
+
+    const parsed = updateStatusSchema.safeParse(
+      await request.json()
+    );
+
+    if (!parsed.success) {
+      return fail("Status booking tidak valid", 400);
+    }
+
+    const [updatedBooking] = await db
       .update(bookings)
-      .set({ status: body.status })
+      .set({
+        status: parsed.data.status,
+      })
       .where(eq(bookings.id, id))
       .returning();
 
-    if (updated.length === 0) {
-      return NextResponse.json(
-        { error: "Booking tidak ditemukan" },
-        { status: 404 }
-      );
+    if (!updatedBooking) {
+      return fail("Booking tidak ditemukan", 404);
     }
 
-    return NextResponse.json(updated[0]);
+    return NextResponse.json(updatedBooking);
   } catch (error) {
-    console.error("Gagal mengubah booking:", error);
-
-    return NextResponse.json(
-      { error: "Gagal mengubah booking" },
-      { status: 500 }
-    );
+    return serverError(error);
   }
 }
 
-// DELETE = membatalkan booking
-export async function DELETE(request: Request, { params }: Params) {
+export async function DELETE(
+  request: Request,
+  { params }: Context
+) {
+  if (!validOrigin(request)) {
+    return fail("Origin tidak diizinkan", 403);
+  }
+
   try {
     const { id } = await params;
 
-    const cancelled = await db
+    if (!uuidSchema.safeParse(id).success) {
+      return fail("ID booking tidak valid", 400);
+    }
+
+    const isAdmin = await isAdminLoggedIn();
+
+    const user = isAdmin
+      ? null
+      : await getSessionUser();
+
+    if (!isAdmin && !user) {
+      return fail("Harus login", 401);
+    }
+
+    const ownershipCondition = isAdmin
+      ? eq(bookings.id, id)
+      : and(
+          eq(bookings.id, id),
+          eq(bookings.userId, user!.id)
+        );
+
+    const [cancelledBooking] = await db
       .update(bookings)
-      .set({ status: "cancelled" })
-      .where(eq(bookings.id, id))
+      .set({
+        status: "cancelled",
+      })
+      .where(
+        and(
+          ownershipCondition,
+          inArray(bookings.status, [
+            "pending",
+            "confirmed",
+          ])
+        )
+      )
       .returning();
 
-    if (cancelled.length === 0) {
-      return NextResponse.json(
-        { error: "Booking tidak ditemukan" },
-        { status: 404 }
+    if (!cancelledBooking) {
+      return fail(
+        "Booking tidak ditemukan atau tidak dapat dibatalkan",
+        404
       );
     }
 
     return NextResponse.json({
       message: "Booking berhasil dibatalkan",
-      data: cancelled[0],
+      data: cancelledBooking,
     });
   } catch (error) {
-    console.error("Gagal membatalkan booking:", error);
-
-    return NextResponse.json(
-      { error: "Gagal membatalkan booking" },
-      { status: 500 }
-    );
+    return serverError(error);
   }
 }

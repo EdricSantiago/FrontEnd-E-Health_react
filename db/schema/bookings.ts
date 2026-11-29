@@ -4,33 +4,56 @@ import {
   varchar,
   text,
   timestamp,
+  index,
 } from "drizzle-orm/pg-core";
 
 import { doctors } from "./doctors";
 import { doctorSchedules } from "./doctorSchedules";
+import { users } from "./users";
 
-export const bookings = pgTable("bookings", {
-  id: uuid("id").defaultRandom().primaryKey(),
+export const bookings = pgTable(
+  "bookings",
+  {
+    id: uuid("id")
+      .defaultRandom()
+      .primaryKey(),
 
-  doctorId: uuid("doctor_id")
-    .references(() => doctors.id)
-    .notNull(),
+    userId: uuid("user_id")
+      .references(() => users.id, {
+        onDelete: "set null",
+      }),
 
-  scheduleId: uuid("schedule_id")
-    .references(() => doctorSchedules.id)
-    .notNull(),
+    doctorId: uuid("doctor_id")
+      .notNull()
+      .references(() => doctors.id),
 
-  patientName: varchar("patient_name", { length: 150 }).notNull(),
+    scheduleId: uuid("schedule_id")
+      .notNull()
+      .references(() => doctorSchedules.id),
 
-  patientPhone: varchar("patient_phone", { length: 20 }).notNull(),
+    patientName: varchar("patient_name", {
+      length: 150,
+    }).notNull(),
 
-  complaint: text("complaint"),
+    patientPhone: varchar("patient_phone", {
+      length: 20,
+    }).notNull(),
 
-  status: varchar("status", { length: 30 })
-    .default("pending")
-    .notNull(),
+    complaint: text("complaint"),
 
-  createdAt: timestamp("created_at", { withTimezone: true })
-    .defaultNow()
-    .notNull(),
-});
+    status: varchar("status", {
+      length: 30,
+    })
+      .notNull()
+      .default("pending"),
+
+    createdAt: timestamp("created_at", {
+      withTimezone: true,
+    })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [
+    index("bookings_user_idx").on(table.userId),
+  ]
+);

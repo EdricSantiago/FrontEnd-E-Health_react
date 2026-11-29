@@ -1,5 +1,6 @@
 import "server-only";
 import { drizzle } from "drizzle-orm/neon-http";
+export * from "./schema/demoChat";
 
 const databaseUrl = process.env.DATABASE_URL;
 
